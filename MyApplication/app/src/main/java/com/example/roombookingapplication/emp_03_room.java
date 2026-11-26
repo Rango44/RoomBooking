@@ -20,6 +20,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Calendar;
 
+
+
 public class emp_03_room extends AppCompatActivity {
 
     @Override
@@ -58,8 +60,12 @@ public class emp_03_room extends AppCompatActivity {
             finish();
         });
 
+
+
         Button btnBook = findViewById(R.id.btnBook);
         btnBook.setOnClickListener(v -> {
+            TimeSlot chosenSlot = adapter.getSelectedSlot();
+
             Intent intent2 = new Intent(this, emp_04_book.class);
             startActivity(intent2);
         });
@@ -71,22 +77,26 @@ public class emp_03_room extends AppCompatActivity {
             return insets;
         });
 
+        DatabaseHelper dbHelper = new DatabaseHelper(this);
+
         ArrayList<TimeSlot> timeSlots = new ArrayList<>();
-        timeSlots.add(new TimeSlot("8:00 - 9:00", false));
-        timeSlots.add(new TimeSlot("9:00 - 10:00", true));
-        timeSlots.add(new TimeSlot("10:00 - 11:00", false));
-        timeSlots.add(new TimeSlot("11:00 - 12:00", false));
-        timeSlots.add(new TimeSlot("12:00 - 13:00", true));
-        timeSlots.add(new TimeSlot("13:00 - 14:00", false));
-        timeSlots.add(new TimeSlot("14:00 - 15:00", false));
-        timeSlots.add(new TimeSlot("15:00 - 16:00", false));
-        timeSlots.add(new TimeSlot("16:00 - 17:00", true));
-        timeSlots.add(new TimeSlot("17:00 - 18:00", false));
+        timeSlots.add(new TimeSlot("8:00 - 9:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "8:00 - 9:00")));
+        timeSlots.add(new TimeSlot("9:00 - 10:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "9:00 - 10:00")));
+        timeSlots.add(new TimeSlot("10:00 - 11:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "10:00 - 11:00")));
+        timeSlots.add(new TimeSlot("11:00 - 12:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "11:00 - 12:00")));
+        timeSlots.add(new TimeSlot("12:00 - 13:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "12:00 - 13:00")));
+        timeSlots.add(new TimeSlot("13:00 - 14:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "13:00 - 14:00")));
+        timeSlots.add(new TimeSlot("14:00 - 15:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "14:00 - 15:00")));
+        timeSlots.add(new TimeSlot("15:00 - 16:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "15:00 - 16:00")));
+        timeSlots.add(new TimeSlot("16:00 - 17:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "16:00 - 17:00")));
+        timeSlots.add(new TimeSlot("17:00 - 18:00", dbHelper.isRoomBooked(roomName, btnDateInput.getText().toString(), "17:00 - 18:00")));
 
 
         RecyclerView timeSlotView = findViewById(R.id.timeSlotView);
         timeSlotView.setLayoutManager(new LinearLayoutManager(this));
         timeSlotView.setAdapter(new TimeSlotAdapter(timeSlots));
+
+        }
     }
 
     public static class DatePickerFragment extends DialogFragment
