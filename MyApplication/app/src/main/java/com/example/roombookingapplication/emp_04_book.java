@@ -3,6 +3,7 @@ package com.example.roombookingapplication;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -29,6 +30,28 @@ public class emp_04_book extends AppCompatActivity {
             finish();
         });
 
+        Intent intent = getIntent();
+        String roomName = intent.getStringExtra("roomName");
+        String roomType = intent.getStringExtra("roomType");
+        String date = intent.getStringExtra("date");
+        String timeSlot = intent.getStringExtra("timeSlot");
+        String[] parts= timeSlot.split(" - ");
+        String startTime = parts[0];
+        String EndTime = parts[1];
+
+        TextView tvRoomName = findViewById(R.id.tvRoomName);
+        TextView tvRoomType = findViewById(R.id.tvRoomType);
+        TextView tvDate = findViewById(R.id.tvDate);
+        TextView tvStartTime = findViewById(R.id.tvStartTime);
+        TextView tvEndTime = findViewById(R.id.tvEndTime);
+
+        tvRoomName.setText(roomName);
+        tvRoomType.setText(roomType);
+        tvDate.setText(date);
+        tvStartTime.setText(startTime);
+        tvEndTime.setText(EndTime);
+
+
         Button btnBook = findViewById(R.id.btnBook);
         btnBook.setOnClickListener(v -> {
 
@@ -39,8 +62,8 @@ public class emp_04_book extends AppCompatActivity {
                     } else {
                         Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
 
-                        Intent intent = new Intent(this, emp_01_dashboard.class);
-                        startActivity(intent);
+                        Intent intent2 = new Intent(this, emp_01_dashboard.class);
+                        startActivity(intent2);
                     }
         });
 

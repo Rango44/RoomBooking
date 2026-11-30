@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,6 +24,8 @@ import java.util.Calendar;
 
 
 public class emp_03_room extends AppCompatActivity {
+
+    TimeSlotAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,17 +63,6 @@ public class emp_03_room extends AppCompatActivity {
             finish();
         });
 
-
-
-        Button btnBook = findViewById(R.id.btnBook);
-        btnBook.setOnClickListener(v -> {
-            TimeSlot chosenSlot = adapter.getSelectedSlot();
-
-            Intent intent2 = new Intent(this, emp_04_book.class);
-            startActivity(intent2);
-        });
-
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -94,10 +86,30 @@ public class emp_03_room extends AppCompatActivity {
 
         RecyclerView timeSlotView = findViewById(R.id.timeSlotView);
         timeSlotView.setLayoutManager(new LinearLayoutManager(this));
-        timeSlotView.setAdapter(new TimeSlotAdapter(timeSlots));
+        adapter = new TimeSlotAdapter(timeSlots);
+        timeSlotView.setAdapter(adapter);
 
-        }
+        Button btnBook = findViewById(R.id.btnBook);
+        btnBook.setOnClickListener(v -> {
+            TimeSlot chosenSlot = adapter.getSelectedSlot();
+
+            if (chosenSlot == null) {
+                Toast.makeText(this, "Please Select a time slot first", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Intent intent2 = new Intent(this, emp_04_book.class);
+            intent2.putExtra("roomName", roomName);
+            intent2.putExtra("roomType", roomType);
+            intent2.putExtra("date", btnDateInput.getText().toString());
+            intent2.putExtra("timeSlot", chosenSlot.time);
+            startActivity(intent2);
+
+        });
+
+
     }
+
 
     public static class DatePickerFragment extends DialogFragment
             implements DatePickerDialog.OnDateSetListener {
@@ -117,10 +129,13 @@ public class emp_03_room extends AppCompatActivity {
         public void onDateSet(DatePicker view, int year, int month, int day) {
             Button btnDateInput = getActivity().findViewById(R.id.btnDateInput);
             btnDateInput.setText(day + "/" + (month + 1) + "/" + year);
+
+            emp_03_room activity = (emp_03_room) getActivity(); //remove current selection if users changes date
+            activity.adapter.clearSelection();
+            activity.adapter.notifyDataSetChanged();
         }
 
 
     }
-
 }
 
