@@ -12,6 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+
 public class emp_04_book extends AppCompatActivity {
 
     @Override
@@ -39,6 +43,16 @@ public class emp_04_book extends AppCompatActivity {
         String startTime = parts[0];
         String EndTime = parts[1];
 
+        SimpleDateFormat in = new SimpleDateFormat("d/M/yyyy", Locale.getDefault());
+        SimpleDateFormat out = new SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault());
+
+        String longDate = date; // default date format
+        try {
+            longDate = out.format(in.parse(date)); // convert to long date format
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+
         TextView tvRoomName = findViewById(R.id.tvRoomName);
         TextView tvRoomType = findViewById(R.id.tvRoomType);
         TextView tvDate = findViewById(R.id.tvDate);
@@ -47,23 +61,38 @@ public class emp_04_book extends AppCompatActivity {
 
         tvRoomName.setText(roomName);
         tvRoomType.setText(roomType);
-        tvDate.setText(date);
+        tvDate.setText(longDate);
         tvStartTime.setText(startTime);
         tvEndTime.setText(EndTime);
 
+        TextView notes = findViewById(R.id.etNotes);
 
         Button btnBook = findViewById(R.id.btnBook);
         btnBook.setOnClickListener(v -> {
 
-            boolean missingData = true;
+            boolean missingData = false;
 
-                    if (missingData == false) {
+            String notesText = notes.getText().toString();
+            if (notesText.isEmpty()) {
+                missingData = true;
+            }
+                    if (missingData == true) {
                         Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
                     } else {
-                        Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
 
-                        Intent intent2 = new Intent(this, emp_01_dashboard.class);
-                        startActivity(intent2);
+                        DatabaseHelper dbHelper = new DatabaseHelper(this);
+
+                        if (dbHelper.addBooking(roomName, date, timeSlot, notesText)) { // if booking succeeds on DB
+                            Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
+
+                            Intent intent2 = new Intent(this, emp_01_dashboard.class);
+                            intent2.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP); // prevent users returning to this page with back button after submitting
+                            startActivity(intent2);
+                            finish();
+                        } else {
+                            Toast.makeText(this, "Booking failed", Toast.LENGTH_SHORT).show();
+                        }
+
                     }
         });
 

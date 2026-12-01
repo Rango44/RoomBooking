@@ -18,6 +18,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_ROOM = "room_name";
     private static final String COL_DATE = "booking_date";
     private static final String COL_TIME = "time_slot";
+    private static final String COL_NOTES = "notes";
 
     public DatabaseHelper(@Nullable Context context) {
         super(context, "RoomBooking.db", null, 1);
@@ -30,7 +31,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                         COL_ROOM + " TEXT, " +
                         COL_DATE + " TEXT, " +
-                        COL_TIME + " TEXT)";
+                        COL_TIME + " TEXT," +
+                        COL_NOTES + " TEXT)";
         db.execSQL(createTable);
 
     }
@@ -43,12 +45,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     }
 
-    public boolean addBooking(String room, String date, String time) {
+    public boolean addBooking(String room, String date, String time, String notes) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COL_ROOM, room);
         cv.put(COL_DATE, date);
         cv.put(COL_TIME, time);
+        cv.put(COL_NOTES, notes);
 
         long result = db.insert(TABLE_BOOKINGS, null, cv);
         if(result == -1){
