@@ -3,7 +3,7 @@ package com.example.roombookingapplication;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.content.Intent;
-import android.os.Build;
+
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.DatePicker;
@@ -21,12 +21,21 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class emp_03_room extends AppCompatActivity {
 
+
+
     TimeSlotAdapter adapter;
+    ArrayList<TimeSlot> timeSlots = new ArrayList<>();
+    String roomName;
+    String roomType;
+    Button btnDateInput;
+
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor(); // thread for db loading
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,14 +44,13 @@ public class emp_03_room extends AppCompatActivity {
         setContentView(R.layout.emp_03_room);
 
         Intent intent = getIntent();
-        String roomType = intent.getStringExtra("roomType");
-        String roomName = intent.getStringExtra("roomName");
+        roomType = intent.getStringExtra("roomType");
+        roomName = intent.getStringExtra("roomName");
 
         TextView textView = findViewById(R.id.textView);
         textView.setText(roomName + " " + roomType);
 
-        Button btnDateInput = findViewById(R.id.btnDateInput);
-        String date = btnDateInput.getText().toString();
+        btnDateInput = findViewById(R.id.btnDateInput);
 
 
         btnDateInput.setOnClickListener(v -> {
@@ -56,8 +64,6 @@ public class emp_03_room extends AppCompatActivity {
         int month = c.get(Calendar.MONTH);
         int day = c.get(Calendar.DAY_OF_MONTH);
         btnDateInput.setText(day + "/" + (month + 1) + "/" + year);
-
-
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> {
@@ -75,32 +81,19 @@ public class emp_03_room extends AppCompatActivity {
             return insets;
         });
 
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-
-        ArrayList<TimeSlot> timeSlots = new ArrayList<>();
-        timeSlots.add(new TimeSlot("8:00 - 9:00", dbHelper.isRoomBooked(roomName, date, "8:00 - 9:00")));
-        timeSlots.add(new TimeSlot("9:00 - 10:00", dbHelper.isRoomBooked(roomName, date, "9:00 - 10:00")));
-        timeSlots.add(new TimeSlot("10:00 - 11:00", dbHelper.isRoomBooked(roomName, date, "10:00 - 11:00")));
-        timeSlots.add(new TimeSlot("11:00 - 12:00", dbHelper.isRoomBooked(roomName, date, "11:00 - 12:00")));
-        timeSlots.add(new TimeSlot("12:00 - 13:00", dbHelper.isRoomBooked(roomName, date, "12:00 - 13:00")));
-        timeSlots.add(new TimeSlot("13:00 - 14:00", dbHelper.isRoomBooked(roomName, date, "13:00 - 14:00")));
-        timeSlots.add(new TimeSlot("14:00 - 15:00", dbHelper.isRoomBooked(roomName, date, "14:00 - 15:00")));
-        timeSlots.add(new TimeSlot("15:00 - 16:00", dbHelper.isRoomBooked(roomName, date, "15:00 - 16:00")));
-        timeSlots.add(new TimeSlot("16:00 - 17:00", dbHelper.isRoomBooked(roomName, date, "16:00 - 17:00")));
-        timeSlots.add(new TimeSlot("17:00 - 18:00", dbHelper.isRoomBooked(roomName, date, "17:00 - 18:00")));
-
-
         RecyclerView timeSlotView = findViewById(R.id.timeSlotView);
         timeSlotView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new TimeSlotAdapter(timeSlots);
         timeSlotView.setAdapter(adapter);
+
+        loadTimeSlots(); //load timeslots on page load
 
         Button btnBook = findViewById(R.id.btnBook);
         btnBook.setOnClickListener(v -> {
             TimeSlot chosenSlot = adapter.getSelectedSlot();
 
             if (chosenSlot == null) {
-                Toast.makeText(this, "Please Select a time slot first", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please Select an available time slot", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -112,9 +105,38 @@ public class emp_03_room extends AppCompatActivity {
             startActivity(intent2);
 
         });
-
-
     }
+
+        public void loadTimeSlots() {
+            if (btnDateInput == null || roomName == null) return; // if date or room not selected
+            String date = btnDateInput.getText().toString(); // get selected date
+
+            executorService.execute(() -> {// database read on background thread
+            DatabaseHelper dbHelper = new DatabaseHelper(this);
+
+            //populate time slots
+            ArrayList<TimeSlot> threadTimeSlots = new ArrayList<>();
+            threadTimeSlots.add(new TimeSlot("8:00 - 9:00", dbHelper.isRoomBooked(roomName, date, "8:00 - 9:00")));
+            threadTimeSlots.add(new TimeSlot("9:00 - 10:00", dbHelper.isRoomBooked(roomName, date, "9:00 - 10:00")));
+            threadTimeSlots.add(new TimeSlot("10:00 - 11:00", dbHelper.isRoomBooked(roomName, date, "10:00 - 11:00")));
+            threadTimeSlots.add(new TimeSlot("11:00 - 12:00", dbHelper.isRoomBooked(roomName, date, "11:00 - 12:00")));
+            threadTimeSlots.add(new TimeSlot("12:00 - 13:00", dbHelper.isRoomBooked(roomName, date, "12:00 - 13:00")));
+            threadTimeSlots.add(new TimeSlot("13:00 - 14:00", dbHelper.isRoomBooked(roomName, date, "13:00 - 14:00")));
+            threadTimeSlots.add(new TimeSlot("14:00 - 15:00", dbHelper.isRoomBooked(roomName, date, "14:00 - 15:00")));
+            threadTimeSlots.add(new TimeSlot("15:00 - 16:00", dbHelper.isRoomBooked(roomName, date, "15:00 - 16:00")));
+            threadTimeSlots.add(new TimeSlot("16:00 - 17:00", dbHelper.isRoomBooked(roomName, date, "16:00 - 17:00")));
+            threadTimeSlots.add(new TimeSlot("17:00 - 18:00", dbHelper.isRoomBooked(roomName, date, "17:00 - 18:00")));
+
+            runOnUiThread(() -> {
+                timeSlots.clear();
+                        timeSlots.addAll(threadTimeSlots); //replace time slot list with new ones
+            if (adapter != null) {
+                adapter.clearSelection();
+                adapter.notifyDataSetChanged();
+            }
+        });
+            });
+        }
 
 
     public static class DatePickerFragment extends DialogFragment
@@ -133,15 +155,15 @@ public class emp_03_room extends AppCompatActivity {
         }
 
         public void onDateSet(DatePicker view, int year, int month, int day) {
-            Button btnDateInput = getActivity().findViewById(R.id.btnDateInput);
-            btnDateInput.setText(day + "/" + (month + 1) + "/" + year);
+            emp_03_room activity = (emp_03_room) getActivity();
+            if (activity != null) { //
+                Button btnDateInput = activity.findViewById(R.id.btnDateInput);
+                btnDateInput.setText(day + "/" + (month + 1) + "/" + year);
+                // Reload time slots for the newly selected date
+                activity.loadTimeSlots();
+            }
 
-            emp_03_room activity = (emp_03_room) getActivity(); //remove current selection if users changes date
-            activity.adapter.clearSelection();
-            activity.adapter.notifyDataSetChanged();
         }
-
-
     }
 }
 
