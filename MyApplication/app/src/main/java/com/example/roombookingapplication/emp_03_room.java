@@ -112,31 +112,46 @@ public class emp_03_room extends AppCompatActivity {
             String date = btnDateInput.getText().toString(); // get selected date
 
             executorService.execute(() -> {// database read on background thread
-            DatabaseHelper dbHelper = new DatabaseHelper(this);
+            try {
+                DatabaseHelper dbHelper = new DatabaseHelper(this);
 
-            //populate time slots
-            ArrayList<TimeSlot> threadTimeSlots = new ArrayList<>();
-            threadTimeSlots.add(new TimeSlot("8:00 - 9:00", dbHelper.isRoomBooked(roomName, date, "8:00 - 9:00")));
-            threadTimeSlots.add(new TimeSlot("9:00 - 10:00", dbHelper.isRoomBooked(roomName, date, "9:00 - 10:00")));
-            threadTimeSlots.add(new TimeSlot("10:00 - 11:00", dbHelper.isRoomBooked(roomName, date, "10:00 - 11:00")));
-            threadTimeSlots.add(new TimeSlot("11:00 - 12:00", dbHelper.isRoomBooked(roomName, date, "11:00 - 12:00")));
-            threadTimeSlots.add(new TimeSlot("12:00 - 13:00", dbHelper.isRoomBooked(roomName, date, "12:00 - 13:00")));
-            threadTimeSlots.add(new TimeSlot("13:00 - 14:00", dbHelper.isRoomBooked(roomName, date, "13:00 - 14:00")));
-            threadTimeSlots.add(new TimeSlot("14:00 - 15:00", dbHelper.isRoomBooked(roomName, date, "14:00 - 15:00")));
-            threadTimeSlots.add(new TimeSlot("15:00 - 16:00", dbHelper.isRoomBooked(roomName, date, "15:00 - 16:00")));
-            threadTimeSlots.add(new TimeSlot("16:00 - 17:00", dbHelper.isRoomBooked(roomName, date, "16:00 - 17:00")));
-            threadTimeSlots.add(new TimeSlot("17:00 - 18:00", dbHelper.isRoomBooked(roomName, date, "17:00 - 18:00")));
+                //populate time slots
+                ArrayList<TimeSlot> threadTimeSlots = new ArrayList<>();
+                threadTimeSlots.add(new TimeSlot("8:00 - 9:00", dbHelper.isRoomBooked(roomName, date, "8:00 - 9:00")));
+                threadTimeSlots.add(new TimeSlot("9:00 - 10:00", dbHelper.isRoomBooked(roomName, date, "9:00 - 10:00")));
+                threadTimeSlots.add(new TimeSlot("10:00 - 11:00", dbHelper.isRoomBooked(roomName, date, "10:00 - 11:00")));
+                threadTimeSlots.add(new TimeSlot("11:00 - 12:00", dbHelper.isRoomBooked(roomName, date, "11:00 - 12:00")));
+                threadTimeSlots.add(new TimeSlot("12:00 - 13:00", dbHelper.isRoomBooked(roomName, date, "12:00 - 13:00")));
+                threadTimeSlots.add(new TimeSlot("13:00 - 14:00", dbHelper.isRoomBooked(roomName, date, "13:00 - 14:00")));
+                threadTimeSlots.add(new TimeSlot("14:00 - 15:00", dbHelper.isRoomBooked(roomName, date, "14:00 - 15:00")));
+                threadTimeSlots.add(new TimeSlot("15:00 - 16:00", dbHelper.isRoomBooked(roomName, date, "15:00 - 16:00")));
+                threadTimeSlots.add(new TimeSlot("16:00 - 17:00", dbHelper.isRoomBooked(roomName, date, "16:00 - 17:00")));
+                threadTimeSlots.add(new TimeSlot("17:00 - 18:00", dbHelper.isRoomBooked(roomName, date, "17:00 - 18:00")));
 
-            runOnUiThread(() -> {
-                timeSlots.clear();
-                        timeSlots.addAll(threadTimeSlots); //replace time slot list with new ones
-            if (adapter != null) {
-                adapter.clearSelection();
-                adapter.notifyDataSetChanged();
-            }
-        });
+                runOnUiThread(() -> {
+                    timeSlots.clear();
+                    timeSlots.addAll(threadTimeSlots); //replace time slot list with new ones
+                    if (adapter != null) {
+                        adapter.clearSelection();
+                        adapter.notifyDataSetChanged();
+                    }
+                });
+
+            } catch (Exception e) {
+                e.printStackTrace(); // log error
+                runOnUiThread(() -> Toast.makeText(this, "Error loading time slots", Toast.LENGTH_SHORT).show()); // notify user of error
+                }
             });
+
         }
+
+    @Override
+    protected void onDestroy() { // close executor service when leaving the page/activity
+        super.onDestroy();
+        if (executorService != null) {
+            executorService.shutdown(); // Shuts down the thread pool when the activity closes
+        }
+    }
 
 
     public static class DatePickerFragment extends DialogFragment
@@ -166,4 +181,6 @@ public class emp_03_room extends AppCompatActivity {
         }
     }
 }
+
+
 

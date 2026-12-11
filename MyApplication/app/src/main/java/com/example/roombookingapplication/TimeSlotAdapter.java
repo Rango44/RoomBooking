@@ -34,12 +34,13 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         TimeSlot currentSlot = timeSlots.get(position); // value ids from timeSlot.java
 
         holder.timeText.setText(currentSlot.time);
+        holder.statusText.setText(currentSlot.status);
 
-        if (currentSlot.booked) {
-            holder.statusText.setText("Booked");
+        if (currentSlot.status.equals("Booked")) {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+        }else if (currentSlot.status.equals("Pending")){
+            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#FFA500")));
         } else {
-            holder.statusText.setText("Available");
             if (position == selectedPosition) {
                 holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GREEN));
             } else {
@@ -48,7 +49,7 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         }
 
         holder.btnSlotItem.setOnClickListener(v -> {
-            if (currentSlot.booked) return; // If the slot is already booked, do nothing
+            if (!currentSlot.status.equals("Available")) return; // If the slot is already booked, do nothing
 
             int clickedPos = holder.getAdapterPosition();
             if (selectedPosition == clickedPos) { //if the slot is already selected
@@ -80,6 +81,8 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         Button btnSlotItem;
         TextView timeText;
         TextView statusText;
+
+
 
         public SlotViewHolder(@NonNull View itemView) {
             super(itemView);

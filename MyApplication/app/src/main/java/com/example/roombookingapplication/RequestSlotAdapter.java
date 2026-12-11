@@ -1,0 +1,100 @@
+package com.example.roombookingapplication;
+
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.RequestViewHolder> {
+
+    private List<RequestSlot> requestSlots;
+    private int selectedPosition = -1;
+
+    public RequestSlotAdapter(List<RequestSlot> requestSlots) {
+        this.requestSlots = requestSlots;
+    }
+
+    @NonNull
+    @Override
+    public RequestViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.request_slot, parent, false);
+        return new RequestViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull RequestViewHolder holder, int position) {
+        RequestSlot currentSlot = requestSlots.get(position); // value ids from requestSlot.java
+
+        holder.roomText.setText(currentSlot.roomName);
+        holder.timeText.setText(currentSlot.date + " \n " + currentSlot.timeSlot);
+        holder.statusText.setText(currentSlot.status);
+
+        // Color code status text
+        if (currentSlot.status.equals("Pending")) {
+            holder.statusText.setTextColor(Color.parseColor("#FFA500"));
+        } else if (currentSlot.status.equals("Approved") || currentSlot.status.equals("Booked")) {
+            holder.statusText.setTextColor(Color.GREEN);
+        } else if (currentSlot.status.equals("Declined") || currentSlot.status.equals("Rejected")) {
+            holder.statusText.setTextColor(Color.RED);
+        }
+        if (position == selectedPosition) {
+            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#a9a9a9")));
+        } else {
+        holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GRAY));
+    }
+
+
+
+        holder.btnSlotItem.setOnClickListener(v -> {
+            if (currentSlot.status.equals("Rejected")) return; // If the request has been declined
+
+            int clickedPos = holder.getAdapterPosition();
+            if (selectedPosition == clickedPos) { //if the slot is already selected
+                selectedPosition = -1; //unselect
+            } else {
+                selectedPosition = clickedPos; // select this slot
+            }
+            notifyDataSetChanged(); // redraw rows to show select/unselect colour change
+        });
+    }
+    public RequestSlot getSelectedSlot() {
+        if (selectedPosition != -1) {
+            return requestSlots.get(selectedPosition);
+        } else {
+            return null;
+        }
+    }
+
+
+    @Override
+    public int getItemCount() {
+        return requestSlots.size();
+    }
+
+
+
+    static class RequestViewHolder extends RecyclerView.ViewHolder {
+        Button btnSlotItem;
+        TextView timeText;
+        TextView statusText;
+        TextView roomText;
+
+        public RequestViewHolder(@NonNull View itemView) {
+            super(itemView);
+            btnSlotItem = itemView.findViewById(R.id.btnSlotItem);
+            timeText = itemView.findViewById(R.id.timeText);
+            roomText = itemView.findViewById(R.id.roomText);
+            statusText = itemView.findViewById(R.id.statusText);
+        }
+    }
+}
+
+

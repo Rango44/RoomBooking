@@ -2,11 +2,12 @@ package com.example.roombookingapplication;
 
 public class TimeSlot {
     public String time;
-    public boolean booked;
+    public String status;
 
-    public TimeSlot(String time, boolean booked) {
+
+    public TimeSlot(String time, String status) {
         this.time = time;
-        this.booked = booked;
+        this.status = status;
     }
 }
 

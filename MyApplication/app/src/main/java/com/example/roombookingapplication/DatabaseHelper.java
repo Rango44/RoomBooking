@@ -19,9 +19,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_DATE = "booking_date";
     private static final String COL_TIME = "time_slot";
     private static final String COL_NOTES = "notes";
+    private static final String COL_STATUS = "status";
 
     public DatabaseHelper(@Nullable Context context) {
-        super(context, "RoomBooking.db", null, 1);
+        super(context, "RoomBooking.db", null, 2);
     }
 
     @Override
@@ -32,7 +33,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         COL_ROOM + " TEXT, " +
                         COL_DATE + " TEXT, " +
                         COL_TIME + " TEXT," +
-                        COL_NOTES + " TEXT)";
+                        COL_NOTES + " TEXT," +
+                        COL_STATUS + " TEXT)";
         db.execSQL(createTable);
 
     }
@@ -51,31 +53,56 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COL_ROOM, room);
         cv.put(COL_DATE, date);
         cv.put(COL_TIME, time);
+        cv.put(COL_STATUS, "Pending");
         cv.put(COL_NOTES, notes);
 
         long result = db.insert(TABLE_BOOKINGS, null, cv);
-        if(result == -1){
+        if (result == -1) {
             return false;
-        }else{
+        } else {
             return true; // Returns true if insert succeeded
         }
     }
 
-    public boolean isRoomBooked(String room, String date, String time) {
+    public String isRoomBooked(String room, String date, String time) {
         SQLiteDatabase db = this.getReadableDatabase();
-        String query = "SELECT * FROM " + TABLE_BOOKINGS +
+        String query = "SELECT " + COL_STATUS + " FROM " + TABLE_BOOKINGS +
                 " WHERE " + COL_ROOM + " =? AND " +
                 COL_DATE + " =? AND " +
                 COL_TIME + " =? ";
 
+
         Cursor cursor = db.rawQuery(query, new String[]{room, date, time});
-        if(cursor.getCount() == 0) { // If no bookings found
+        if (cursor.getCount() == 0) { // If no bookings found
             cursor.close();
-            return false;
+            return "Available";
         } else {
+            cursor.moveToFirst(); // move to found booking row
+            String status = cursor.getString(cursor.getColumnIndex(COL_STATUS)); // get status
             cursor.close();
-            return true;
+            return status != null ? status : "Unknown"; // return what the status is, return unknown if status is somehow null
         }
     }
 
+
+    public List<RequestSlot> getAllBookings() {
+        List<RequestSlot> list = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS, null);
+
+        if (cursor.moveToFirst()) { // move to first row
+            do {
+                int id = cursor.getInt(cursor.getColumnIndex(COL_ID));
+                String room = cursor.getString(cursor.getColumnIndex(COL_ROOM));
+                String date = cursor.getString(cursor.getColumnIndex(COL_DATE));
+                String time = cursor.getString(cursor.getColumnIndex(COL_TIME));
+                String notes = cursor.getString(cursor.getColumnIndex(COL_NOTES));
+                String status = cursor.getString(cursor.getColumnIndex(COL_STATUS));
+
+                list.add(new RequestSlot(id, room, date, time, status != null ? status : "Pending", notes));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return list;
+    }
 }
