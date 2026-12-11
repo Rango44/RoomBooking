@@ -34,7 +34,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
 
-        app:icon="@drawable/baseline_person_24"
+        app:icon="@drawable/baseline_manage_accounts_24"
         app:iconGravity="textTop"
         app:iconSize="20dp" />
 

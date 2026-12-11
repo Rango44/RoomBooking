@@ -2,7 +2,10 @@ package com.example.roombookingapplication;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,8 +13,22 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONObject;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class auth_02_login extends AppCompatActivity {
+    private EditText etUsername, etPassword;
     private String Role;
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,7 +36,10 @@ public class auth_02_login extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.auth_02_login);
 
+        etUsername = findViewById(R.id.etUsername);
+        etPassword = findViewById(R.id.etPassword);
         Role = getIntent().getStringExtra("Role");
+
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> {
@@ -30,13 +50,16 @@ public class auth_02_login extends AppCompatActivity {
 
         btnSubmit.setOnClickListener(v -> {
 
-            if (Role.equals("Employee")) {
-                Intent intent = new Intent(this, emp_01_dashboard.class);
-                startActivity(intent);
-            } else if (Role.equals("Manager")) {
-                Intent intent = new Intent(this, emp_01_dashboard.class); // no manager dashboard yet
-                startActivity(intent);
+            String username = etUsername.getText().toString();
+            String password = etPassword.getText().toString();
+
+            if (username.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            authenticateUser(username, password);
+
 
         });
 
@@ -47,6 +70,43 @@ public class auth_02_login extends AppCompatActivity {
             return insets;
         });
     }
+    private void authenticateUser(String username, String password) {
+        String apiUrl = "http://10.240.72.28/comp2000/coursework/read_user/10930969/" + username;
+        RequestQueue queue = Volley.newRequestQueue(this);
 
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, apiUrl, null, response -> {
+            Log.d("API_RESPONSE", response.toString()); //log response for auth debugging
 
+            try {
+                String storedPassword = response.getJSONObject("user").getString("password");
+                String fname = response.getJSONObject("user").getString("firstname");
+                String lname = response.getJSONObject("user").getString("lastname");
+                String role = response.getJSONObject("user").getString("usertype");
+
+                if (storedPassword.equals(password) && role.equals(Role)) {
+                    Toast.makeText(this, "Welcome " + fname + " " + lname, Toast.LENGTH_LONG).show();
+                    Intent intent;
+                    if (role.equals("Employee")) {
+                        intent = new Intent(this, emp_01_dashboard.class);
+                    } else {
+                        intent = new Intent(this, man_01_dashboard.class);
+                    }
+
+                    startActivity(intent);
+                    finish();
+                } else {
+                    Toast.makeText(this, "Incorrect details", Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(this, "Error authenticating user", Toast.LENGTH_SHORT).show();
+            }
+        },
+                error -> { // volley/network error handling
+                    error.printStackTrace();
+                    Toast.makeText(this, "Error connecting to api ",+ Toast.LENGTH_SHORT).show();
+                }
+                );
+        queue.add(request);
+    }
 }
