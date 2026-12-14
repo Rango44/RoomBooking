@@ -67,9 +67,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    public String isRoomBooked(String room, String date, String time) {
+    public String isRoomBooked(String room, String date, String time, String username) {
         SQLiteDatabase db = this.getReadableDatabase();
-        String query = "SELECT " + COL_STATUS + " FROM " + TABLE_BOOKINGS +
+        String query = "SELECT " + COL_STATUS + ", " + COL_USER + " FROM " + TABLE_BOOKINGS +
                 " WHERE " + COL_ROOM + " =? AND " +
                 COL_DATE + " =? AND " +
                 COL_TIME + " =? ";
@@ -82,10 +82,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         } else {
             cursor.moveToFirst(); // move to found booking row
             String status = cursor.getString(cursor.getColumnIndex(COL_STATUS)); // get status
+            String owner = cursor.getString(cursor.getColumnIndex(COL_USER)); // get owner
             cursor.close();
-            return status != null ? status : "Unknown"; // return what the status is, return unknown if status is somehow null
+
+            if (status.equals("Approved") && owner.equals(username)) { // if booking is approved and belongs to the user
+                return "Approved";
+            } else if (status.equals("Approved") && !owner.equals(username)) { // if booking is approved but not belongs to the user
+                return "Booked";
+            } else if (status.equals("Pending") && owner.equals(username)) { // if booking is pending and belongs to the user
+                return "Pending";
+            } else if (status.equals("Pending") && !owner.equals(username)) { // if booking is pending but not belongs to the user)
+                return "Booked";
+            } else {return status;}
         }
     }
+
 
 
     public List<RequestSlot> getUserBookings(String username) {
@@ -109,4 +120,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
         return list;
     }
+
+
+public List<RequestSlot> getAllBookings() { // for managers
+    List<RequestSlot> list = new ArrayList<>();
+    SQLiteDatabase db = this.getReadableDatabase();
+    Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS, null);
+
+    if (cursor.moveToFirst()) { // move to first row
+        do {
+            int id = cursor.getInt(cursor.getColumnIndex(COL_ID));
+            String room = cursor.getString(cursor.getColumnIndex(COL_ROOM));
+            String date = cursor.getString(cursor.getColumnIndex(COL_DATE));
+            String time = cursor.getString(cursor.getColumnIndex(COL_TIME));
+            String notes = cursor.getString(cursor.getColumnIndex(COL_NOTES));
+            String status = cursor.getString(cursor.getColumnIndex(COL_STATUS));
+            String username = cursor.getString(cursor.getColumnIndex(COL_USER));
+
+            list.add(new RequestSlot(id, room, date, time, status != null ? status : "Pending", notes));
+        } while (cursor.moveToNext());
+    }
+    cursor.close();
+    return list;
+}
 }
