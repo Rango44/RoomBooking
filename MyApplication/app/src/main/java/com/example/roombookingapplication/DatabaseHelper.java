@@ -67,6 +67,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    public boolean updateBookingStatus(int bookingId, String newStatus) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(COL_STATUS, newStatus);
+        int rows = db.update(TABLE_BOOKINGS, cv, COL_ID + " = ?", new String[]{String.valueOf(bookingId)});
+        return rows > 0;
+    }
+
     public String isRoomBooked(String room, String date, String time, String username) {
         SQLiteDatabase db = this.getReadableDatabase();
         String query = "SELECT " + COL_STATUS + ", " + COL_USER + " FROM " + TABLE_BOOKINGS +
