@@ -40,9 +40,11 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
         }else if (currentSlot.status.equals("Pending")){
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#FFA500")));
+        } else if (currentSlot.status.equals("Approved")) {
+            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GREEN));
         } else {
             if (position == selectedPosition) {
-                holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GREEN));
+                holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#a9a9a9")));
             } else {
                 holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GRAY));
             }
