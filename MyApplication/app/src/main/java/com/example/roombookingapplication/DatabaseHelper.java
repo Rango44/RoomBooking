@@ -20,9 +20,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_TIME = "time_slot";
     private static final String COL_NOTES = "notes";
     private static final String COL_STATUS = "status";
+    private static final String COL_USER = "username";
 
     public DatabaseHelper(@Nullable Context context) {
-        super(context, "RoomBooking.db", null, 2);
+        super(context, "RoomBooking.db", null, 3);
     }
 
     @Override
@@ -34,7 +35,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         COL_DATE + " TEXT, " +
                         COL_TIME + " TEXT," +
                         COL_NOTES + " TEXT," +
-                        COL_STATUS + " TEXT)";
+                        COL_STATUS + " TEXT," +
+                        COL_USER + " TEXT)";
         db.execSQL(createTable);
 
     }
@@ -47,7 +49,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     }
 
-    public boolean addBooking(String room, String date, String time, String notes) {
+    public boolean addBooking(String room, String date, String time, String notes, String username) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COL_ROOM, room);
@@ -55,6 +57,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COL_TIME, time);
         cv.put(COL_STATUS, "Pending");
         cv.put(COL_NOTES, notes);
+        cv.put(COL_USER, username);
 
         long result = db.insert(TABLE_BOOKINGS, null, cv);
         if (result == -1) {
@@ -85,10 +88,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
 
-    public List<RequestSlot> getAllBookings() {
+    public List<RequestSlot> getUserBookings(String username) {
         List<RequestSlot> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS, null);
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS +
+                " WHERE " + COL_USER + " =? ", new String[]{username});
 
         if (cursor.moveToFirst()) { // move to first row
             do {

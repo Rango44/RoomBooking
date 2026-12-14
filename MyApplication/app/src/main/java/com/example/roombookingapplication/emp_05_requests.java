@@ -24,6 +24,8 @@ public class emp_05_requests extends AppCompatActivity {
     private List<RequestSlot> requestList = new ArrayList<>();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
+   private String username;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +33,7 @@ public class emp_05_requests extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.emp_05_requests);
 
+        username = getSharedPreferences("UserSession", MODE_PRIVATE).getString("username", "");
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> {
@@ -69,11 +72,13 @@ public class emp_05_requests extends AppCompatActivity {
         });
     }
 
+
+
     private void loadRequests() {
         executorService.execute(() -> {
             try {
                 DatabaseHelper dbHelper = new DatabaseHelper(this);
-                List<RequestSlot> threadRequestList = dbHelper.getAllBookings(); // create new list from db
+                List<RequestSlot> threadRequestList = dbHelper.getUserBookings(username); // create new list from db
 
                 runOnUiThread(() -> {
                     requestList.clear();

@@ -35,6 +35,8 @@ public class emp_03_room extends AppCompatActivity {
     String roomType;
     Button btnDateInput;
 
+    String username;
+
     private final ExecutorService executorService = Executors.newSingleThreadExecutor(); // thread for db loading
 
     @Override
@@ -46,6 +48,8 @@ public class emp_03_room extends AppCompatActivity {
         Intent intent = getIntent();
         roomType = intent.getStringExtra("roomType");
         roomName = intent.getStringExtra("roomName");
+        username = getSharedPreferences("UserSession", MODE_PRIVATE).getString("username", "");
+
 
         TextView textView = findViewById(R.id.textView);
         textView.setText(roomName + " " + roomType);
@@ -102,6 +106,7 @@ public class emp_03_room extends AppCompatActivity {
             intent2.putExtra("roomType", roomType);
             intent2.putExtra("date", btnDateInput.getText().toString());
             intent2.putExtra("timeSlot", chosenSlot.time);
+            intent2.putExtra("username", username); //intent instead of shared pref used here so username is handled like other attributes
             startActivity(intent2);
 
         });

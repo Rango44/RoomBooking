@@ -39,6 +39,7 @@ public class emp_04_book extends AppCompatActivity {
         String roomType = intent.getStringExtra("roomType");
         String date = intent.getStringExtra("date");
         String timeSlot = intent.getStringExtra("timeSlot");
+        String username = intent.getStringExtra("username");
         String[] parts= timeSlot.split(" - ");
         String startTime = parts[0];
         String EndTime = parts[1];
@@ -82,7 +83,7 @@ public class emp_04_book extends AppCompatActivity {
 
                         DatabaseHelper dbHelper = new DatabaseHelper(this);
 
-                        if (dbHelper.addBooking(roomName, date, timeSlot, notesText)) { // if booking succeeds on DB
+                        if (dbHelper.addBooking(roomName, date, timeSlot, notesText, username)) { // if booking succeeds on DB
                             Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
 
                             Intent intent2 = new Intent(this, emp_01_dashboard.class);
