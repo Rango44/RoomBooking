@@ -51,6 +51,27 @@ public class man_04_approvals extends AppCompatActivity {
             updateStatus(selected.id, "Approved");
         });
 
+        Button btnDetails = findViewById(R.id.btnDetails);
+        btnDetails.setOnClickListener(v -> {
+            RequestSlot selected = adapter.getSelectedSlot();
+            if (selected == null) {
+                Toast.makeText(this, "Please select a request first", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // popup modal with all booking details!
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Request Details")
+                    .setMessage("Employee: " + selected.username + " | " + selected.fname + " " + selected.lname +
+                            "\nRoom: " + selected.roomName +
+                            "\nDate: " + selected.date +
+                            "\nTime: " + selected.timeSlot +
+                            "\nNotes: " + selected.notes +
+                            "\nStatus: " + selected.status)
+                    .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
+                    .show();
+        });
+
         Button btnReject = findViewById(R.id.btnReject);
         btnReject.setOnClickListener(v -> {
             RequestSlot selected = adapter.getSelectedSlot();

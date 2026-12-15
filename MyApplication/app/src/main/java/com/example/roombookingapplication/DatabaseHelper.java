@@ -21,9 +21,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_NOTES = "notes";
     private static final String COL_STATUS = "status";
     private static final String COL_USER = "username";
+    private static final String COL_FNAME = "firstname";
+    private static final String COL_LNAME = "lastname";
 
     public DatabaseHelper(@Nullable Context context) {
-        super(context, "RoomBooking.db", null, 3);
+        super(context, "RoomBooking.db", null, 4);
     }
 
     @Override
@@ -36,7 +38,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         COL_TIME + " TEXT," +
                         COL_NOTES + " TEXT," +
                         COL_STATUS + " TEXT," +
-                        COL_USER + " TEXT)";
+                        COL_USER + " TEXT, " +
+                        COL_FNAME + " TEXT, " +
+                        COL_LNAME + " TEXT)";
         db.execSQL(createTable);
 
     }
@@ -49,7 +53,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     }
 
-    public boolean addBooking(String room, String date, String time, String notes, String username) {
+    public boolean addBooking(String room, String date, String time, String notes, String username, String fname, String lname) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COL_ROOM, room);
@@ -58,6 +62,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COL_STATUS, "Pending");
         cv.put(COL_NOTES, notes);
         cv.put(COL_USER, username);
+        cv.put(COL_FNAME, fname);
+        cv.put(COL_LNAME, lname);
+
 
         long result = db.insert(TABLE_BOOKINGS, null, cv);
         if (result == -1) {
@@ -121,8 +128,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 String time = cursor.getString(cursor.getColumnIndex(COL_TIME));
                 String notes = cursor.getString(cursor.getColumnIndex(COL_NOTES));
                 String status = cursor.getString(cursor.getColumnIndex(COL_STATUS));
+                username = cursor.getString(cursor.getColumnIndex(COL_USER));
+                String fname = cursor.getString(cursor.getColumnIndex(COL_FNAME));
+                String lname = cursor.getString(cursor.getColumnIndex(COL_LNAME));
 
-                list.add(new RequestSlot(id, room, date, time, status != null ? status : "Pending", notes));
+
+                list.add(new RequestSlot(id, room, date, time, status != null ? status : "Pending", notes, username, fname, lname));
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -144,8 +155,10 @@ public List<RequestSlot> getAllBookings() { // for managers
             String notes = cursor.getString(cursor.getColumnIndex(COL_NOTES));
             String status = cursor.getString(cursor.getColumnIndex(COL_STATUS));
             String username = cursor.getString(cursor.getColumnIndex(COL_USER));
+            String fname = cursor.getString(cursor.getColumnIndex(COL_FNAME));
+            String lname = cursor.getString(cursor.getColumnIndex(COL_LNAME));
 
-            list.add(new RequestSlot(id, room, date, time, status != null ? status : "Pending", notes));
+            list.add(new RequestSlot(id, room, date, time, status != null ? status : "Pending", notes, username, fname, lname));
         } while (cursor.moveToNext());
     }
     cursor.close();
