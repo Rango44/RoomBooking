@@ -38,7 +38,7 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
         holder.statusText.setText(currentSlot.status);
 
         // Color code status text
-        if (currentSlot.status.equals("Pending")) {
+        if (currentSlot.status.equals("Pending") || currentSlot.status.equals("Cancel pending")) {
             holder.statusText.setTextColor(Color.parseColor("#FFA500"));
         } else if (currentSlot.status.equals("Approved") || currentSlot.status.equals("Booked")) {
             holder.statusText.setTextColor(Color.GREEN);

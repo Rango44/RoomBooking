@@ -38,7 +38,7 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
 
         if (currentSlot.status.equals("Booked")) {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
-        }else if (currentSlot.status.equals("Pending")){
+        }else if (currentSlot.status.equals("Pending") || currentSlot.status.equals("Cancel pending")){
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#FFA500")));
         } else if (currentSlot.status.equals("Approved")) {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GREEN));
@@ -51,7 +51,7 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         }
 
         holder.btnSlotItem.setOnClickListener(v -> {
-            if (!currentSlot.status.equals("Available")) return; // If the slot is already booked, do nothing
+            if (!currentSlot.status.equals("Available")) return; // If the slot isn't available to book, make it unselectable
 
             int clickedPos = holder.getAdapterPosition();
             if (selectedPosition == clickedPos) { //if the slot is already selected

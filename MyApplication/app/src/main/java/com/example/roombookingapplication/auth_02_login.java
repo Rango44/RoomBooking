@@ -92,7 +92,7 @@ public class auth_02_login extends AppCompatActivity {
                         intent = new Intent(this, man_01_dashboard.class);
                     }
 
-                    getSharedPreferences("UserSession", MODE_PRIVATE) //save username and name for use later
+                    getSharedPreferences("UserSession", MODE_PRIVATE) //save username, name and role for use later
                             .edit()
                             .putString("username", username)
                             .putString("fname", fname)

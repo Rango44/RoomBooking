@@ -54,7 +54,8 @@ public class emp_05_requests extends AppCompatActivity {
                         return;
                     }
 
-                    Toast.makeText(this, "Request cancellation submitted", Toast.LENGTH_SHORT).show();
+                    cancelRequest(chosenSlot.id);
+
                 });
 
         requestSlotView = findViewById(R.id.requestSlotView);
@@ -91,6 +92,27 @@ public class emp_05_requests extends AppCompatActivity {
             }
         });
         }
+
+        private void cancelRequest(int requestId) {
+        executorService.execute(() -> {
+            try {
+                DatabaseHelper dbHelper = new DatabaseHelper(this);
+                boolean success = dbHelper.updateBookingStatus(requestId, "Cancel pending"); // update status to cancel pending
+
+                runOnUiThread(() -> {
+                    if (success) {
+                        Toast.makeText(this, "Cancellation request submitted", Toast.LENGTH_SHORT).show();
+                        loadRequests();
+                    } else {
+                        Toast.makeText(this, "Failed to submit cancel request", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() -> Toast.makeText(this, "Error cancelling request", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
 
     @Override
     protected void onDestroy() { // close executor service when leaving the page/activity

@@ -106,8 +106,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 return "Booked";
             } else if (status.equals("Pending") && owner.equals(username)) { // if booking is pending and belongs to the user
                 return "Pending";
-            } else if (status.equals("Pending") && !owner.equals(username)) { // if booking is pending but not belongs to the user)
+            } else if (status.equals("Pending") && !owner.equals(username)) { // if booking is pending but not belongs to the user
                 return "Booked";
+            } else if (status.equals("Cancel pending") && owner.equals(username)) { //if a booking is pending cancellation by the owner
+                return "Cancel Pending";
+            } else if (status.equals("Cancel pending") && !owner.equals(username)) { //if a booking is pending cancellation but doesnt belong to the user
+                return "Booked"; //o
             } else {return status;}
         }
     }

@@ -14,6 +14,9 @@ public class emp_02_search extends AppCompatActivity {
 
     private String roomType;
     private String roomName;
+    private String role;
+
+
 
 
     @Override
@@ -21,6 +24,8 @@ public class emp_02_search extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.emp_02_search);
+
+        role = getSharedPreferences("UserSession", MODE_PRIVATE).getString("role", "");
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> {
