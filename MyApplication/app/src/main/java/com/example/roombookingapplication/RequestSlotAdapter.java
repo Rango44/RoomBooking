@@ -16,6 +16,7 @@ import java.util.List;
 public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.RequestViewHolder> {
 
     private List<RequestSlot> requestSlots;
+
     private int selectedPosition = -1;
 
     public RequestSlotAdapter(List<RequestSlot> requestSlots) {
@@ -29,20 +30,23 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
         return new RequestViewHolder(view);
     }
 
+
+
     @Override
     public void onBindViewHolder(@NonNull RequestViewHolder holder, int position) {
         RequestSlot currentSlot = requestSlots.get(position); // value ids from requestSlot.java
-
         holder.roomText.setText(currentSlot.roomName);
         holder.timeText.setText(currentSlot.date + " \n " + currentSlot.timeSlot);
         holder.statusText.setText(currentSlot.status);
+
+
 
         // Color code status text
         if (currentSlot.status.equals("Pending") || currentSlot.status.equals("Cancel pending")) {
             holder.statusText.setTextColor(Color.parseColor("#FFA500"));
         } else if (currentSlot.status.equals("Approved") || currentSlot.status.equals("Booked")) {
             holder.statusText.setTextColor(Color.GREEN);
-        } else if (currentSlot.status.equals("Declined") || currentSlot.status.equals("Rejected")) {
+        } else if (currentSlot.status.equals("Rejected")) {
             holder.statusText.setTextColor(Color.RED);
         }
         if (position == selectedPosition) {
@@ -54,7 +58,11 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
 
 
         holder.btnSlotItem.setOnClickListener(v -> {
-            if (currentSlot.status.equals("Rejected")) return; // If the request has been declined
+            String role = v.getContext().getSharedPreferences("UserSession", android.content.Context.MODE_PRIVATE).getString("role", "");
+
+            if ("Rejected".equalsIgnoreCase(currentSlot.status) && !"Manager".equalsIgnoreCase(role)) { // if the slot is rejected and the user isnt a manager
+                return; // not seelectable
+            }
 
             int clickedPos = holder.getAdapterPosition();
             if (selectedPosition == clickedPos) { //if the slot is already selected

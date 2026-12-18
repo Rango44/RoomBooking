@@ -34,7 +34,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
 
-        app:icon="@drawable/baseline_person_24"
+        app:icon="@drawable/baseline_manage_accounts_24"
         app:iconGravity="textTop"
         app:iconSize="20dp" />
 
@@ -91,29 +91,52 @@
         android:layout_marginTop="12dp"
         android:layout_marginBottom="12dp"
         app:layout_constraintTop_toBottomOf="@id/titleDivider2"
-        app:layout_constraintBottom_toTopOf="@id/btnBook"
+        app:layout_constraintBottom_toTopOf="@id/actionButtonRow"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
 
         />
 
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnBook"
-        android:layout_width="310dp"
-        android:layout_height="40dp"
-        android:layout_weight="1"
-        android:contextClickable="false"
-        android:text="Book"
-        android:textAllCaps="false"
-        app:backgroundTint="#757575"
-        app:cornerRadius="20dp"
+    <LinearLayout
+        android:id="@+id/actionButtonRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="40dp"
+        android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginBottom="50dp"
+        app:layout_constraintStart_toStartOf="parent">
 
-        />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            app:backgroundTint="#757575"
+            app:cornerRadius="20dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBook"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="Book"
+            android:textAllCaps="false"
+            app:backgroundTint="#757575"
+            app:cornerRadius="20dp" />
+
+
+
+    </LinearLayout>
+
+
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

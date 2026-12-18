@@ -22,6 +22,7 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         this.timeSlots = timeSlots;
     }
 
+
     @NonNull
     @Override
     public SlotViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -43,15 +44,17 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         } else if (currentSlot.status.equals("Approved")) {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GREEN));
         } else {
-            if (position == selectedPosition) {
-                holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#a9a9a9")));
-            } else {
-                holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GRAY));
-            }
+            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GRAY));
+        }
+
+        if (position == selectedPosition) {
+            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#a9a9a9")));
         }
 
         holder.btnSlotItem.setOnClickListener(v -> {
-            if (!currentSlot.status.equals("Available")) return; // If the slot isn't available to book, make it unselectable
+            String role = v.getContext().getSharedPreferences("UserSession", android.content.Context.MODE_PRIVATE).getString("role", "");
+
+            if (!currentSlot.status.equalsIgnoreCase("Available") && !"Manager".equalsIgnoreCase(role)) return; // If not manager, only allow selecting available slots
 
             int clickedPos = holder.getAdapterPosition();
             if (selectedPosition == clickedPos) { //if the slot is already selected

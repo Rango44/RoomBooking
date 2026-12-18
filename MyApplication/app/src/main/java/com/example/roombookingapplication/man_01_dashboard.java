@@ -31,7 +31,7 @@ public class man_01_dashboard extends AppCompatActivity {
 
         Button btnRequests = findViewById(R.id.btnRequests);
         btnRequests.setOnClickListener(v -> {
-            Intent intent = new Intent(this, man_04_approvals.class);
+            Intent intent = new Intent(this, man_05_approvals.class);
             startActivity(intent);
         });
 

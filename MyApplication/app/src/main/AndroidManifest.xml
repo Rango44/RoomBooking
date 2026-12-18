@@ -47,7 +47,15 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".man_04_approvals"
+            android:name=".man_03_room"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".man_04_book"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".man_05_approvals"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -54,12 +54,17 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public boolean addBooking(String room, String date, String time, String notes, String username, String fname, String lname) {
+        return addBooking(room, date, time, notes, username, fname, lname, "Pending");
+    }
+
+    public boolean addBooking(String room, String date, String time, String notes, String username, String fname, String lname, String status) {
+
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COL_ROOM, room);
         cv.put(COL_DATE, date);
         cv.put(COL_TIME, time);
-        cv.put(COL_STATUS, "Pending");
+        cv.put(COL_STATUS, status != null ? status : "Pending");
         cv.put(COL_NOTES, notes);
         cv.put(COL_USER, username);
         cv.put(COL_FNAME, fname);
@@ -72,6 +77,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         } else {
             return true; // Returns true if insert succeeded
         }
+    }
+
+    public boolean cancelBookingBySlot(String room, String date, String time) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_BOOKINGS, COL_ROOM + " = ? AND " + COL_DATE + " = ? AND " + COL_TIME + " = ?", new String[]{room, date, time});
+        return rows > 0;
     }
 
     public boolean deleteBooking(int bookingId) {
@@ -93,32 +104,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String query = "SELECT " + COL_STATUS + ", " + COL_USER + " FROM " + TABLE_BOOKINGS +
                 " WHERE " + COL_ROOM + " =? AND " +
                 COL_DATE + " =? AND " +
-                COL_TIME + " =? ";
-
+                COL_TIME + " =? AND " +
+                COL_STATUS + " NOT IN ('Rejected', 'Declined', 'Cancelled') " +
+                " ORDER BY " + COL_ID + " DESC";
 
         Cursor cursor = db.rawQuery(query, new String[]{room, date, time});
-        if (cursor.getCount() == 0) { // If no bookings found
+        if (cursor.getCount() == 0) { // If no active bookings found
             cursor.close();
             return "Available";
         } else {
-            cursor.moveToFirst(); // move to found booking row
-            String status = cursor.getString(cursor.getColumnIndex(COL_STATUS)); // get status
-            String owner = cursor.getString(cursor.getColumnIndex(COL_USER)); // get owner
+            cursor.moveToFirst(); // move to found active booking row
+            String status = cursor.getString(cursor.getColumnIndex(COL_STATUS));
+            String owner = cursor.getString(cursor.getColumnIndex(COL_USER));
             cursor.close();
 
-            if (status.equals("Approved") && owner.equals(username)) { // if booking is approved and belongs to the user
-                return "Approved";
-            } else if (status.equals("Approved") && !owner.equals(username)) { // if booking is approved but not belongs to the user
-                return "Booked";
-            } else if (status.equals("Pending") && owner.equals(username)) { // if booking is pending and belongs to the user
-                return "Pending";
-            } else if (status.equals("Pending") && !owner.equals(username)) { // if booking is pending but not belongs to the user
-                return "Booked";
-            } else if (status.equals("Cancel pending") && owner.equals(username)) { //if a booking is pending cancellation by the owner
-                return "Cancel Pending";
-            } else if (status.equals("Cancel pending") && !owner.equals(username)) { //if a booking is pending cancellation but doesnt belong to the user
-                return "Booked"; //o
-            } else {return status;}
+            if ("Approved".equalsIgnoreCase(status)) {
+                return owner.equalsIgnoreCase(username) ? "Approved" : "Booked";
+            } else if ("Pending".equalsIgnoreCase(status)) {
+                return owner.equalsIgnoreCase(username) ? "Pending" : "Booked";
+            } else if ("Cancel pending".equalsIgnoreCase(status)) {
+                return owner.equalsIgnoreCase(username) ? "Cancel Pending" : "Booked";
+            } else {
+                return status;
+            }
         }
     }
 

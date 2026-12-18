@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class man_04_approvals extends AppCompatActivity {
+public class man_05_approvals extends AppCompatActivity {
 
     private RecyclerView requestSlotView;
     private RequestSlotAdapter adapter;
@@ -28,7 +28,7 @@ public class man_04_approvals extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.man_04_approvals);
+        setContentView(R.layout.man_05_approvals);
 
         requestSlotView = findViewById(R.id.requestSlotView);
         requestSlotView.setLayoutManager(new LinearLayoutManager(this));
