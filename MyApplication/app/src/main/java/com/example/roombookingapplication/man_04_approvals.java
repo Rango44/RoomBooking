@@ -44,11 +44,16 @@ public class man_04_approvals extends AppCompatActivity {
         Button btnApprove = findViewById(R.id.btnApprove);
         btnApprove.setOnClickListener(v -> {
             RequestSlot selected = adapter.getSelectedSlot();
+
             if (selected == null) {
                 Toast.makeText(this, "Please select a request first", Toast.LENGTH_SHORT).show();
                 return;
             }
-            updateStatus(selected.id, "Approved");
+            if ("Cancel pending".equalsIgnoreCase(selected.status)) {
+                deleteBooking(selected.id);
+            } else {
+                updateStatus(selected.id, "Approved");
+            }
         });
 
         Button btnDetails = findViewById(R.id.btnDetails);
@@ -79,7 +84,12 @@ public class man_04_approvals extends AppCompatActivity {
                 Toast.makeText(this, "Please select a request first", Toast.LENGTH_SHORT).show();
                 return;
             }
-            updateStatus(selected.id, "Rejected");
+
+            if ("Cancel pending".equalsIgnoreCase(selected.status)) {
+                updateStatus(selected.id, "Approved"); // if a request is pending cancellation, manager rejecting it makes it approved
+            } else {
+                updateStatus(selected.id, "Rejected"); // deny request if not pending cancellation
+            }
         });
 
         loadAllRequests();
@@ -99,7 +109,7 @@ public class man_04_approvals extends AppCompatActivity {
                 runOnUiThread(() -> {
                     requestList.clear();
                     requestList.addAll(fetchedRequests);
-                    adapter.notifyItemRangeChanged(0, requestList.size());
+                    adapter.notifyDataSetChanged();
                 });
             } catch (Exception e) {
                 e.printStackTrace();
@@ -124,6 +134,26 @@ public class man_04_approvals extends AppCompatActivity {
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() -> Toast.makeText(this, "Error updating status", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
+    private void deleteBooking(int bookingId) {
+        executorService.execute(() ->{
+            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
+                boolean success = dbHelper.deleteBooking(bookingId);
+
+                runOnUiThread(() -> {
+                    if (success) {
+                        Toast.makeText(this, "Cancellation Approved (Booking Removed)", Toast.LENGTH_SHORT).show();
+                        loadAllRequests();
+                    } else {
+                        Toast.makeText(this, "Failed to remove booking", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() -> Toast.makeText(this, "Error deleting booking", Toast.LENGTH_SHORT).show());
             }
         });
     }

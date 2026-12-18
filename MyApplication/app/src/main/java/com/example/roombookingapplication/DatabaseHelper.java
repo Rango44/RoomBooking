@@ -74,12 +74,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    public boolean deleteBooking(int bookingId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_BOOKINGS, COL_ID + " = ?", new String[]{String.valueOf(bookingId)});
+        return rows > 0; // return true if booking was deleted
+    }
+
     public boolean updateBookingStatus(int bookingId, String newStatus) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COL_STATUS, newStatus);
         int rows = db.update(TABLE_BOOKINGS, cv, COL_ID + " = ?", new String[]{String.valueOf(bookingId)});
-        return rows > 0;
+        return rows > 0; // return true if booking was updated
     }
 
     public String isRoomBooked(String room, String date, String time, String username) {
@@ -122,7 +128,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         List<RequestSlot> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS +
-                " WHERE " + COL_USER + " =? ", new String[]{username});
+                " WHERE " + COL_USER + " =? ORDER BY " + COL_ID + " DESC", new String[]{username});
 
         if (cursor.moveToFirst()) { // move to first row
             do {
@@ -148,7 +154,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 public List<RequestSlot> getAllBookings() { // for managers
     List<RequestSlot> list = new ArrayList<>();
     SQLiteDatabase db = this.getReadableDatabase();
-    Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS, null);
+    Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " ORDER BY " + COL_ID + " DESC", null);
 
     if (cursor.moveToFirst()) { // move to first row
         do {
