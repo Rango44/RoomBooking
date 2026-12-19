@@ -129,8 +129,6 @@ public class man_04_book extends AppCompatActivity {
     private void executeBooking(String inputUsername, String userFname, String userLname, String roomName, String date, String timeSlot, String notesText) {
         DatabaseHelper dbHelper = new DatabaseHelper(this);
 
-
-
         if (dbHelper.addBooking(roomName, date, timeSlot, notesText, inputUsername, userFname, userLname, "Approved")) { // if booking succeeds on DB
             Toast.makeText(this, "Booking confirmed for " + userFname + " " + userLname, Toast.LENGTH_SHORT).show();
 

@@ -78,6 +78,24 @@ public class man_05_approvals extends AppCompatActivity {
                             "\nNotes: " + selected.notes +
                             "\nStatus: " + selected.status)
                     .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
+                    .setNeutralButton("Delete Request", (dialog, which) -> {
+                        executorService.execute(() -> {
+                            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
+                                boolean success = dbHelper.deleteBooking(selected.id);
+                                runOnUiThread(() -> {
+                                    if (success) {
+                                        Toast.makeText(this, "Booking deleted", Toast.LENGTH_SHORT).show();
+                                        loadAllRequests();
+                                    } else {
+                                        Toast.makeText(this, "Failed to delete booking", Toast.LENGTH_SHORT).show();
+                                    }
+                                });
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                                runOnUiThread(() -> Toast.makeText(this, "Error deleting booking", Toast.LENGTH_SHORT).show());
+                            }
+                        });
+                    })
                     .show();
         });
 
