@@ -61,7 +61,11 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
             String role = v.getContext().getSharedPreferences("UserSession", android.content.Context.MODE_PRIVATE).getString("role", "");
 
             if ("Rejected".equalsIgnoreCase(currentSlot.status) && !"Manager".equalsIgnoreCase(role)) { // if the slot is rejected and the user isnt a manager
-                return; // not seelectable
+                return; // not selectable
+            }
+
+            if ("Cancelled".equalsIgnoreCase(currentSlot.status) && !"Manager".equalsIgnoreCase(role)) {
+                return;
             }
 
             int clickedPos = holder.getAdapterPosition();

@@ -50,8 +50,12 @@ public class man_05_approvals extends AppCompatActivity {
                 return;
             }
             if ("Cancel pending".equalsIgnoreCase(selected.status)) {
-                deleteBooking(selected.id);
-            } else {
+                updateStatus(selected.id, "Cancelled");
+            } else if ("Cancelled".equalsIgnoreCase(selected.status)) {
+                Toast.makeText(this, "Can't approve a cancelled request", Toast.LENGTH_SHORT).show();
+            }
+
+            else {
                 updateStatus(selected.id, "Approved");
             }
         });
@@ -64,7 +68,7 @@ public class man_05_approvals extends AppCompatActivity {
                 return;
             }
 
-            // popup modal with all booking details!
+            // popup modal with all booking details
             new androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle("Request Details")
                     .setMessage("Employee: " + selected.username + " | " + selected.fname + " " + selected.lname +
@@ -87,7 +91,11 @@ public class man_05_approvals extends AppCompatActivity {
 
             if ("Cancel pending".equalsIgnoreCase(selected.status)) {
                 updateStatus(selected.id, "Approved"); // if a request is pending cancellation, manager rejecting it makes it approved
-            } else {
+            } else if ("Cancelled".equalsIgnoreCase(selected.status)) {
+                Toast.makeText(this, "Can't reject a cancelled request", Toast.LENGTH_SHORT).show();
+            }
+
+            else {
                 updateStatus(selected.id, "Rejected"); // deny request if not pending cancellation
             }
         });
@@ -138,25 +146,7 @@ public class man_05_approvals extends AppCompatActivity {
         });
     }
 
-    private void deleteBooking(int bookingId) {
-        executorService.execute(() ->{
-            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
-                boolean success = dbHelper.deleteBooking(bookingId);
 
-                runOnUiThread(() -> {
-                    if (success) {
-                        Toast.makeText(this, "Cancellation Approved (Booking Removed)", Toast.LENGTH_SHORT).show();
-                        loadAllRequests();
-                    } else {
-                        Toast.makeText(this, "Failed to remove booking", Toast.LENGTH_SHORT).show();
-                    }
-                });
-            } catch (Exception e) {
-                e.printStackTrace();
-                runOnUiThread(() -> Toast.makeText(this, "Error deleting booking", Toast.LENGTH_SHORT).show());
-            }
-        });
-    }
 
     @Override
     protected void onDestroy() {

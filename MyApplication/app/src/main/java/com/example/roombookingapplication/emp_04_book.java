@@ -78,9 +78,6 @@ public class emp_04_book extends AppCompatActivity {
 
             String notesText = notes.getText().toString();
             if (notesText.isEmpty()) {
-                missingData = true;
-            }
-                    if (missingData == true) {
                         Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
                     } else {
 

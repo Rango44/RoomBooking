@@ -25,7 +25,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_LNAME = "lastname";
 
     public DatabaseHelper(@Nullable Context context) {
-        super(context, "RoomBooking.db", null, 4);
+        super(context, "RoomBooking.db", null, 5);
     }
 
     @Override
@@ -124,6 +124,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 return owner.equalsIgnoreCase(username) ? "Pending" : "Booked";
             } else if ("Cancel pending".equalsIgnoreCase(status)) {
                 return owner.equalsIgnoreCase(username) ? "Cancel Pending" : "Booked";
+            } else if ("Cancelled".equalsIgnoreCase(status)) {
+                return owner.equalsIgnoreCase(username) ? "Cancelled" : "Available";
             } else {
                 return status;
             }

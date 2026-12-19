@@ -27,7 +27,6 @@ import java.util.concurrent.Executors;
 public class auth_02_login extends AppCompatActivity {
     private EditText etUsername, etPassword;
     private String Role;
-    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
 
     @Override
@@ -83,10 +82,10 @@ public class auth_02_login extends AppCompatActivity {
                 String lname = response.getJSONObject("user").getString("lastname");
                 String role = response.getJSONObject("user").getString("usertype");
 
-                if (storedPassword.equals(password) && role.equals(Role)) {
+                if (storedPassword.equals(password) && role.equalsIgnoreCase(Role)) {
                     Toast.makeText(this, "Welcome " + fname + " " + lname, Toast.LENGTH_LONG).show();
                     Intent intent;
-                    if (role.equals("Employee")) {
+                    if (role.equalsIgnoreCase("Employee")) {
                         intent = new Intent(this, emp_01_dashboard.class);
                     } else {
                         intent = new Intent(this, man_01_dashboard.class);
@@ -112,8 +111,13 @@ public class auth_02_login extends AppCompatActivity {
         },
                 error -> { // volley/network error handling
                     error.printStackTrace();
-                    Toast.makeText(this, "Error connecting to api ",+ Toast.LENGTH_SHORT).show();
+                    if (error.networkResponse != null && error.networkResponse.statusCode == 404) { //if api cant find user
+                        Toast.makeText(this, "Incorrect details", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Error connecting to api", Toast.LENGTH_SHORT).show();
+                    }
                 }
+
                 );
         queue.add(request);
     }

@@ -85,7 +85,7 @@ public class man_04_book extends AppCompatActivity {
 
             String notesText = notes.getText().toString();
             if (notesText.isEmpty()) {
-                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please fill in notes field", Toast.LENGTH_SHORT).show();
                 return;
             }
             String inputUsername = etUsername.getText().toString().trim();
