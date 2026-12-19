@@ -37,7 +37,9 @@
         android:layout_height="48dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="36dp"
-        android:text="←"
+        app:icon="@drawable/arrow_left_alt_24px"
+        app:iconGravity="textTop"
+        app:iconSize="28dp"
         android:textAllCaps="false"
         app:backgroundTint="#757575"
         app:cornerRadius="20dp"
@@ -59,7 +61,7 @@
 
         app:icon="@drawable/baseline_person_24"
         app:iconGravity="textTop"
-        app:iconSize="20dp" />
+        app:iconSize="24dp" />
 
     <LinearLayout
         android:id="@+id/buttonRow"
