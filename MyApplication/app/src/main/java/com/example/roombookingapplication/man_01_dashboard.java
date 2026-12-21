@@ -53,6 +53,12 @@ public class man_01_dashboard extends AppCompatActivity {
             startActivity(intent);
         });
 
+        Button btnUsers = findViewById(R.id.btnUsers);
+        btnUsers.setOnClickListener(v -> {
+            Intent intent = new Intent(this, man_06_users.class);
+            startActivity(intent);
+        });
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

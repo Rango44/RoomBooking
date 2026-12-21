@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.appcompat.app.AlertDialog;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +70,7 @@ public class man_05_approvals extends AppCompatActivity {
             }
 
             // popup modal with all booking details
-            new androidx.appcompat.app.AlertDialog.Builder(this)
+            new AlertDialog.Builder(this)
                     .setTitle("Request Details")
                     .setMessage("Employee: " + selected.username + " | " + selected.fname + " " + selected.lname +
                             "\nRoom: " + selected.roomName +

@@ -42,12 +42,16 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
 
 
         // Color code status text
-        if (currentSlot.status.equals("Pending") || currentSlot.status.equals("Cancel pending")) {
+        if ("Pending".equalsIgnoreCase(currentSlot.status) || "Cancel pending".equalsIgnoreCase(currentSlot.status)) {
             holder.statusText.setTextColor(Color.parseColor("#FFA500"));
-        } else if (currentSlot.status.equals("Approved") || currentSlot.status.equals("Booked")) {
+        } else if ("Approved".equalsIgnoreCase(currentSlot.status) || "Booked".equalsIgnoreCase(currentSlot.status)) {
             holder.statusText.setTextColor(Color.GREEN);
-        } else if (currentSlot.status.equals("Rejected")) {
+        } else if ("Rejected".equalsIgnoreCase(currentSlot.status)) {
             holder.statusText.setTextColor(Color.RED);
+        } else if ("Cancelled".equalsIgnoreCase(currentSlot.status)) {
+            holder.statusText.setTextColor(Color.GRAY);
+        } else {
+            holder.statusText.setTextColor(Color.WHITE);
         }
         if (position == selectedPosition) {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#a9a9a9")));
