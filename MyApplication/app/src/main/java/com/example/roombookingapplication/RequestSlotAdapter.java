@@ -49,7 +49,7 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
         } else if ("Rejected".equalsIgnoreCase(currentSlot.status)) {
             holder.statusText.setTextColor(Color.RED);
         } else if ("Cancelled".equalsIgnoreCase(currentSlot.status)) {
-            holder.statusText.setTextColor(Color.GRAY);
+            holder.statusText.setTextColor(Color.WHITE);
         } else {
             holder.statusText.setTextColor(Color.WHITE);
         }

@@ -15,8 +15,12 @@ import androidx.core.view.WindowInsetsCompat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class emp_04_book extends AppCompatActivity {
+
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +35,9 @@ public class emp_04_book extends AppCompatActivity {
 
         Button btnAccount = findViewById(R.id.btnAccount);
         btnAccount.setOnClickListener(v -> {
+            Intent logoutIntent = new Intent(this, auth_01_select.class);
+            logoutIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(logoutIntent);
             finish();
         });
 
@@ -73,28 +80,31 @@ public class emp_04_book extends AppCompatActivity {
 
         Button btnBook = findViewById(R.id.btnBook);
         btnBook.setOnClickListener(v -> {
-
-            boolean missingData = false;
-
             String notesText = notes.getText().toString();
             if (notesText.isEmpty()) {
-                        Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-                    } else {
+                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            } else {
+                executorService.execute(() -> {
+                    try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
+                        boolean success = dbHelper.addBooking(roomName, date, timeSlot, notesText, username, fname, lname);
+                        runOnUiThread(() -> {
+                            if (success) {
+                                Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
 
-                        DatabaseHelper dbHelper = new DatabaseHelper(this);
-
-                        if (dbHelper.addBooking(roomName, date, timeSlot, notesText, username, fname, lname)) { // if booking succeeds on DB
-                            Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
-
-                            Intent intent2 = new Intent(this, emp_01_dashboard.class);
-                            intent2.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP); // prevent users returning to this page with back button after submitting
-                            startActivity(intent2);
-                            finish();
-                        } else {
-                            Toast.makeText(this, "Booking failed", Toast.LENGTH_SHORT).show();
-                        }
-
+                                Intent intent2 = new Intent(this, emp_01_dashboard.class);
+                                intent2.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP); // prevent users returning to this page with back button after submitting
+                                startActivity(intent2);
+                                finish();
+                            } else {
+                                Toast.makeText(this, "Booking failed", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        runOnUiThread(() -> Toast.makeText(this, "Error processing booking", Toast.LENGTH_SHORT).show());
                     }
+                });
+            }
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -102,5 +112,13 @@ public class emp_04_book extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (executorService != null) {
+            executorService.shutdown();
+        }
     }
 }

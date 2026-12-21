@@ -26,7 +26,12 @@ public class emp_02_search extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         com.google.android.material.button.MaterialButton btnAccount = findViewById(R.id.btnAccount);
-        btnAccount.setOnClickListener(v -> finish());
+        btnAccount.setOnClickListener(v -> {
+            Intent intent = new Intent(this, auth_01_select.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         if ("Manager".equalsIgnoreCase(role)) {
             btnAccount.setIconResource(R.drawable.baseline_manage_accounts_24);

@@ -79,6 +79,9 @@ public class man_03_room extends AppCompatActivity {
 
         Button btnAccount = findViewById(R.id.btnAccount);
         btnAccount.setOnClickListener(v -> {
+            Intent logoutIntent = new Intent(this, auth_01_select.class);
+            logoutIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(logoutIntent);
             finish();
         });
 

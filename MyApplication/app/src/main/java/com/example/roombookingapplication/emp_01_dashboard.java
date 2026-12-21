@@ -37,11 +37,17 @@ public class emp_01_dashboard extends AppCompatActivity {
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> {
+            Intent intent = new Intent(this, auth_01_select.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
             finish();
         });
 
         Button btnAccount = findViewById(R.id.btnAccount);
         btnAccount.setOnClickListener(v -> {
+            Intent intent = new Intent(this, auth_01_select.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
             finish();
         });
 
@@ -96,7 +102,9 @@ public class emp_01_dashboard extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-            executorService.shutdown();
+        if (executorService != null) {
+            executorService.shutdown(); // Shuts down the thread pool when the activity closes
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package com.example.roombookingapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -48,7 +49,12 @@ public class man_06_users extends AppCompatActivity {
 
         Button btnAccount = findViewById(R.id.btnAccount);
         if (btnAccount != null) {
-            btnAccount.setOnClickListener(v -> showUserList());
+            btnAccount.setOnClickListener(v -> {
+                Intent logoutIntent = new Intent(this, auth_01_select.class);
+                logoutIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(logoutIntent);
+                finish();
+            });
         }
 
         Button btnReadAll = findViewById(R.id.btnReadAll);

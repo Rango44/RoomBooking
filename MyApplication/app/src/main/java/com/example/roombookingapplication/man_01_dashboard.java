@@ -36,10 +36,21 @@ public class man_01_dashboard extends AppCompatActivity {
         nextMeetingsRecyclerView.setAdapter(adapter);
 
         Button btnBack = findViewById(R.id.btnBack);
-        btnBack.setOnClickListener(v -> finish());
+        btnBack.setOnClickListener(v -> {
+            Intent intent = new Intent(this, auth_01_select.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
+
 
         Button btnAccount = findViewById(R.id.btnAccount);
-        btnAccount.setOnClickListener(v -> finish());
+        btnAccount.setOnClickListener(v -> {
+            Intent logoutIntent = new Intent(this, auth_01_select.class);
+            logoutIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(logoutIntent);
+            finish();
+        });
 
         Button btnSearch = findViewById(R.id.btnSearch);
         btnSearch.setOnClickListener(v -> {

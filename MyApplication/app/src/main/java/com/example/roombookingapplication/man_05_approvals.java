@@ -1,5 +1,6 @@
 package com.example.roombookingapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
@@ -40,7 +41,12 @@ public class man_05_approvals extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         Button btnAccount = findViewById(R.id.btnAccount);
-        btnAccount.setOnClickListener(v -> finish());
+        btnAccount.setOnClickListener(v -> {
+            Intent logoutIntent = new Intent(this, auth_01_select.class);
+            logoutIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(logoutIntent);
+            finish();
+        });
 
         Button btnApprove = findViewById(R.id.btnApprove);
         btnApprove.setOnClickListener(v -> {
