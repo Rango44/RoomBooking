@@ -10,7 +10,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.widget.Button;
 
-public class auth_01_select extends AppCompatActivity {
+public class auth_01_select extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

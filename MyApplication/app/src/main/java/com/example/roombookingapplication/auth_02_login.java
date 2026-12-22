@@ -24,7 +24,7 @@ import org.json.JSONObject;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class auth_02_login extends AppCompatActivity {
+public class auth_02_login extends BaseActivity {
     private EditText etUsername, etPassword;
     private String Role;
 

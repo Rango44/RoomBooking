@@ -25,7 +25,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 
-public class emp_03_room extends AppCompatActivity {
+public class emp_03_room extends BaseActivity {
 
 
 

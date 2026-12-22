@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class emp_05_requests extends AppCompatActivity {
+public class emp_05_requests extends BaseActivity {
 
     private RecyclerView requestSlotView;
     private RequestSlotAdapter adapter;

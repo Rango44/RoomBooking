@@ -15,7 +15,7 @@
       </SelectionState>
       <SelectionState runConfigName="auth_01_select">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-12-19T20:00:20.690891200Z">
+        <DropdownSelection timestamp="2026-12-21T21:54:16.676029300Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\HBosw\.android\avd\Medium_Phone.avd" />

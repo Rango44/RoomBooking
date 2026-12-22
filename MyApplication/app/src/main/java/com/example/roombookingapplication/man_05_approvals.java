@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class man_05_approvals extends AppCompatActivity {
+public class man_05_approvals extends BaseActivity {
 
     private RecyclerView requestSlotView;
     private RequestSlotAdapter adapter;

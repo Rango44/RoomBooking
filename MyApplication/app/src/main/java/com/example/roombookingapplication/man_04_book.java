@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class man_04_book extends AppCompatActivity {
+public class man_04_book extends BaseActivity {
 
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 

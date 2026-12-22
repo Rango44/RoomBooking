@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class man_01_dashboard extends AppCompatActivity {
+public class man_01_dashboard extends BaseActivity {
 
     private RecyclerView nextMeetingsRecyclerView;
     private RequestSlotAdapter adapter;

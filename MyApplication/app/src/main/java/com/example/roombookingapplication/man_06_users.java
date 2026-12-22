@@ -24,7 +24,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class man_06_users extends AppCompatActivity {
+public class man_06_users extends BaseActivity {
 
     private EditText etUsername, etPassword, etFirstName, etLastName, etContact, etEmail;
     private RadioGroup rgUserType;

@@ -10,7 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class emp_02_search extends AppCompatActivity {
+public class emp_02_search extends BaseActivity {
 
     private String role;
 
