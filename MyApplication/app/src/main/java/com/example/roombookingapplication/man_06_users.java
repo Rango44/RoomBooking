@@ -266,10 +266,19 @@ public class man_06_users extends BaseActivity {
 
     private void deleteUser() {
         String username = etUsername.getText().toString().trim();
+
+
         if (username.isEmpty()) {
             Toast.makeText(this, "Enter a username to delete", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        int selectedId = rgUserType.getCheckedRadioButtonId();
+        if (selectedId == R.id.rbManager) {
+            Toast.makeText(this, "Managers cannot delete other managers", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String url = "http://10.240.72.28/comp2000/coursework/delete_user/" + STUDENT_ID + "/" + username;
         RequestQueue queue = Volley.newRequestQueue(this);
 
