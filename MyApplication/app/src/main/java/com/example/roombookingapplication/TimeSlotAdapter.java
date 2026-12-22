@@ -42,7 +42,7 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.SlotVi
         } else if ("Pending".equalsIgnoreCase(currentSlot.status) || "Cancel pending".equalsIgnoreCase(currentSlot.status) || "Cancel Pending".equalsIgnoreCase(currentSlot.status)) {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#FFA500")));
         } else if ("Approved".equalsIgnoreCase(currentSlot.status)) {
-            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GREEN));
+            holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#12BE80")));
         } else {
             holder.btnSlotItem.setBackgroundTintList(ColorStateList.valueOf(Color.GRAY));
         }
