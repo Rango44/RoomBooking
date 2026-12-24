@@ -79,7 +79,7 @@ public class man_05_approvals extends BaseActivity {
             new AlertDialog.Builder(this)
                     .setTitle("Request Details")
                     .setMessage("Employee: " + selected.username + " | " + selected.fname + " " + selected.lname +
-                            "\nRoom: " + selected.roomName +
+                            "\nRoom: " + RequestSlotAdapter.getRoomWithType(selected.roomName) +
                             "\nDate: " + selected.date +
                             "\nTime: " + selected.timeSlot +
                             "\nNotes: " + selected.notes +

@@ -91,10 +91,7 @@ public class man_04_book extends BaseActivity {
         btnBook.setOnClickListener(v -> {
 
             String notesText = notes.getText().toString();
-            if (notesText.isEmpty()) {
-                Toast.makeText(this, "Please fill in notes field", Toast.LENGTH_SHORT).show();
-                return;
-            }
+
             String inputUsername = etUsername.getText().toString().trim();
 
             if (inputUsername.isEmpty()) { //if booking not on behalf of employee, book for self

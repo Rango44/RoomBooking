@@ -145,6 +145,8 @@ public class emp_02_search extends BaseActivity {
                     intent.putExtra("date", date);
                     intent.putExtra("timeSlot", chosenSlot.time);
                     intent.putExtra("username", getSharedPreferences("UserSession", MODE_PRIVATE).getString("username", ""));
+                    intent.putExtra("fname", getSharedPreferences("UserSession", MODE_PRIVATE).getString("fname", ""));
+                    intent.putExtra("lname", getSharedPreferences("UserSession", MODE_PRIVATE).getString("lname", ""));
                     startActivity(intent);
                 });
             }

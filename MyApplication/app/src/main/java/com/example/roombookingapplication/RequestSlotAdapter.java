@@ -32,10 +32,25 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
 
 
 
+    public static String getRoomWithType(String roomName) {
+        if (roomName == null || roomName.isEmpty()) return "";
+        if (roomName.toLowerCase().contains("seminar") || roomName.toLowerCase().contains("meeting")) {
+            return roomName;
+        }
+        if ("Charles".equalsIgnoreCase(roomName) || "Levinsky".equalsIgnoreCase(roomName)) {
+            return roomName + "Seminar room";
+        } else if ("Rolle".equalsIgnoreCase(roomName) || "Babbage".equalsIgnoreCase(roomName) ||
+                   "Smeaton".equalsIgnoreCase(roomName) || "Library".equalsIgnoreCase(roomName) ||
+                   "Portland".equalsIgnoreCase(roomName)) {
+            return roomName + "Meeting room";
+        }
+        return roomName;
+    }
+
     @Override
     public void onBindViewHolder(@NonNull RequestViewHolder holder, int position) {
         RequestSlot currentSlot = requestSlots.get(position); // value ids from requestSlot.java
-        holder.roomText.setText(currentSlot.roomName);
+        holder.roomText.setText(getRoomWithType(currentSlot.roomName));
         holder.timeText.setText(currentSlot.date + " \n " + currentSlot.timeSlot);
         holder.statusText.setText(currentSlot.status);
 
