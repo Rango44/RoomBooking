@@ -9,8 +9,12 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String TABLE_BOOKINGS = "bookings";
@@ -51,10 +55,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(dropTable);
         onCreate(db);
 
-    }
-
-    public boolean addBooking(String room, String date, String time, String notes, String username, String fname, String lname) {
-        return addBooking(room, date, time, notes, username, fname, lname, "Pending");
     }
 
     public boolean addBooking(String room, String date, String time, String notes, String username, String fname, String lname, String status) {
@@ -184,4 +184,43 @@ public List<RequestSlot> getAllBookings() { // for managers
     cursor.close();
     return list;
 }
+
+    public List<RequestSlot> getUpcomingUserBookings(String username) {
+        List<RequestSlot> bookings = getUserBookings(username);
+        List<RequestSlot> activeMeetings = new ArrayList<>();
+
+        SimpleDateFormat sdf = new SimpleDateFormat("d/M/yyyy", Locale.getDefault());
+        Date today;
+        try {
+            today = sdf.parse(sdf.format(new Date()));
+        } catch (Exception e) {
+            today = new Date();
+        }
+
+        for (RequestSlot slot : bookings) {
+            if ("Approved".equalsIgnoreCase(slot.status) || "Cancel pending".equalsIgnoreCase(slot.status)) {
+                try {
+                    Date bookingDate = sdf.parse(slot.date.trim());
+                    if (bookingDate != null && !bookingDate.before(today)) {
+                        activeMeetings.add(slot);
+                    }
+                } catch (Exception e) {
+                    activeMeetings.add(slot);
+                }
+            }
+        }
+
+        activeMeetings.sort((s1, s2) -> {
+            try {
+                Date d1 = sdf.parse(s1.date.trim());
+                Date d2 = sdf.parse(s2.date.trim());
+                if (d1 != null && d2 != null) {
+                    return d1.compareTo(d2);
+                }
+            } catch (Exception ignored) {}
+            return 0;
+        });
+
+        return activeMeetings;
+    }
 }

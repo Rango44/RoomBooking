@@ -12,8 +12,11 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -89,13 +92,7 @@ public class man_01_dashboard extends BaseActivity {
         String username = getSharedPreferences("UserSession", MODE_PRIVATE).getString("username", "");
         executorService.execute(() -> {
             try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
-                List<RequestSlot> bookings = dbHelper.getUserBookings(username);
-                List<RequestSlot> activeMeetings = new ArrayList<>();
-                for (RequestSlot slot : bookings) {
-                    if ("Approved".equalsIgnoreCase(slot.status)) {
-                        activeMeetings.add(slot);
-                    }
-                }
+                List<RequestSlot> activeMeetings = dbHelper.getUpcomingUserBookings(username);
 
                 runOnUiThread(() -> {
                     meetingList.clear();
