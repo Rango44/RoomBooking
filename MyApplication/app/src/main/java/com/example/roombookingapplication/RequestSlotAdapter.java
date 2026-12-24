@@ -38,11 +38,11 @@ public class RequestSlotAdapter extends RecyclerView.Adapter<RequestSlotAdapter.
             return roomName;
         }
         if ("Charles".equalsIgnoreCase(roomName) || "Levinsky".equalsIgnoreCase(roomName)) {
-            return roomName + "Seminar room";
+            return roomName + " Seminar room";
         } else if ("Rolle".equalsIgnoreCase(roomName) || "Babbage".equalsIgnoreCase(roomName) ||
                    "Smeaton".equalsIgnoreCase(roomName) || "Library".equalsIgnoreCase(roomName) ||
                    "Portland".equalsIgnoreCase(roomName)) {
-            return roomName + "Meeting room";
+            return roomName + " Meeting room";
         }
         return roomName;
     }

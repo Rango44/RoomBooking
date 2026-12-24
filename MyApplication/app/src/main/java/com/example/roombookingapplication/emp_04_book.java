@@ -86,7 +86,7 @@ public class emp_04_book extends BaseActivity {
             } else {
                 executorService.execute(() -> {
                     try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
-                        boolean success = dbHelper.addBooking(roomName, date, timeSlot, notesText, username, fname, lname);
+                        boolean success = dbHelper.addBooking(roomName, date, timeSlot, notesText, username, fname, lname, "Pending");
                         runOnUiThread(() -> {
                             if (success) {
                                 Toast.makeText(this, "Booking confirmed", Toast.LENGTH_SHORT).show();
@@ -109,7 +109,9 @@ public class emp_04_book extends BaseActivity {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            Insets imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime());
+            int bottomPadding = Math.max(systemBars.bottom, imeInsets.bottom);
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, bottomPadding);
             return insets;
         });
     }

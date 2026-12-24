@@ -14,7 +14,7 @@
         android:layout_height="48dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="36dp"
-        app:icon="@drawable/logout_24px"
+        app:icon="@drawable/arrow_left_alt_24px"
         app:iconSize="25dp"
         app:iconGravity="textTop"
         android:textAllCaps="false"
