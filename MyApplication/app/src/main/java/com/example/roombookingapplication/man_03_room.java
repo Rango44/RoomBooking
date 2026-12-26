@@ -44,7 +44,7 @@ public class man_03_room extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.man_03_room_unused);
+        setContentView(R.layout.man_03_room);
 
         Intent intent = getIntent();
         roomType = intent.getStringExtra("roomType");
