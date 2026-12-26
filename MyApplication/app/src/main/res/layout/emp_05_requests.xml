@@ -80,7 +80,7 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCancel"
         android:layout_width="310dp"
-        android:layout_height="40dp"
+        android:layout_height="50dp"
         android:layout_weight="1"
         android:contextClickable="false"
         android:text="Request cancellation"

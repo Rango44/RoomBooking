@@ -79,9 +79,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    public boolean cancelBookingBySlot(String room, String date, String time) {
+    public boolean cancelBookingBySlot(String room, String date, String time) { //
         SQLiteDatabase db = this.getWritableDatabase();
-        int rows = db.delete(TABLE_BOOKINGS, COL_ROOM + " = ? AND " + COL_DATE + " = ? AND " + COL_TIME + " = ?", new String[]{room, date, time});
+        ContentValues cv = new ContentValues();
+        cv.put(COL_STATUS, "Cancelled");
+        int rows = db.update(TABLE_BOOKINGS, cv, COL_ROOM + " = ? AND " + COL_DATE + " = ? AND " + COL_TIME + " = ?", new String[]{room, date, time});
         return rows > 0;
     }
 

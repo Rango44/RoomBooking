@@ -76,7 +76,6 @@ public class auth_02_login extends BaseActivity {
         RequestQueue queue = Volley.newRequestQueue(this);
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, apiUrl, null, response -> {
-            Log.d("API_RESPONSE", response.toString()); //log response for auth debugging
 
             try {
                 String storedPassword = response.getJSONObject("user").getString("password");

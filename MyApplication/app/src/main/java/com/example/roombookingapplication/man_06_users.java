@@ -188,7 +188,7 @@ public class man_06_users extends BaseActivity {
 
         String usertype = (selectedId == R.id.rbManager) ? "Manager" : "Employee";
 
-        if (username.isEmpty() || password.isEmpty() || fname.isEmpty() || lname.isEmpty()) {
+        if (username.isEmpty() || password.isEmpty() || fname.isEmpty() || lname.isEmpty() || email.isEmpty() || contact.isEmpty()) {
             Toast.makeText(this, "Please fill in all fields to create a user", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -235,7 +235,7 @@ public class man_06_users extends BaseActivity {
 
         String usertype = (selectedId == R.id.rbManager) ? "Manager" : "Employee";
 
-        if (username.isEmpty() || password.isEmpty() || fname.isEmpty() || lname.isEmpty()) {
+        if (username.isEmpty() || password.isEmpty() || fname.isEmpty() || lname.isEmpty() || email.isEmpty() || contact.isEmpty()) {
             Toast.makeText(this, "Please fill in all fields to update a user", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -275,19 +275,34 @@ public class man_06_users extends BaseActivity {
             return;
         }
 
-        int selectedId = rgUserType.getCheckedRadioButtonId();
-        if (selectedId == R.id.rbManager) {
-            Toast.makeText(this, "Managers cannot delete other managers", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        String url = "http://10.240.72.28/comp2000/coursework/delete_user/" + STUDENT_ID + "/" + username;
+        String url = "http://10.240.72.28/comp2000/coursework/read_user/" + STUDENT_ID + "/" + username;
         RequestQueue queue = Volley.newRequestQueue(this);
 
-        JsonObjectRequest request = new JsonObjectRequest(Request.Method.DELETE, url, null,
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
-                    Toast.makeText(this, "User deleted successfully", Toast.LENGTH_SHORT).show();
-                    clearFields();
+                    try {
+                        JSONObject user = response.getJSONObject("user");
+                        String usertype = user.optString("usertype", "Employee");
+
+                        if ("Manager".equalsIgnoreCase(usertype)) {
+                            Toast.makeText(this, "Managers cannot delete other managers", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        String deleteUrl = "http://10.240.72.28/comp2000/coursework/delete_user/" + STUDENT_ID + "/" + username;
+                        JsonObjectRequest deleteRequest = new JsonObjectRequest(Request.Method.DELETE, deleteUrl, null,
+                                delResponse -> {
+                                    Toast.makeText(this, "User deleted successfully", Toast.LENGTH_SHORT).show();
+                                    clearFields();
+                                },
+                                delError -> Toast.makeText(this, "Error deleting user", Toast.LENGTH_SHORT).show()
+                        );
+                        queue.add(deleteRequest);
+
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(this, "Error parsing user data", Toast.LENGTH_SHORT).show();
+                    }
                 },
                 error -> Toast.makeText(this, "Error deleting user", Toast.LENGTH_SHORT).show()
         );
