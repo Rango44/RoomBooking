@@ -37,7 +37,7 @@ public class emp_02_search extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.emp_02_search);
+        setContentView(R.layout.both_02_search);
 
         role = getSharedPreferences("UserSession", MODE_PRIVATE).getString("role", "");
         boolean manager = "Manager".equalsIgnoreCase(role);
