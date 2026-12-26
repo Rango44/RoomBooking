@@ -291,7 +291,7 @@
             android:id="@+id/btnBook"
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:text="Book Selected Slot"
+            android:text="Book"
             android:textSize="20sp"
             app:backgroundTint="#757575"
             app:cornerRadius="16dp" />

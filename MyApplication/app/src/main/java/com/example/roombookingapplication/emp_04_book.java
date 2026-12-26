@@ -86,6 +86,12 @@ public class emp_04_book extends BaseActivity {
             } else {
                 executorService.execute(() -> {
                     try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
+                        String slotStatus = dbHelper.isRoomBooked(roomName, date, timeSlot, username);
+                        if (!"Available".equalsIgnoreCase(slotStatus)) {
+                            runOnUiThread(() -> Toast.makeText(this, "This slot has already been booked by someone else!", Toast.LENGTH_LONG).show());
+                            return;
+                        }
+
                         boolean success = dbHelper.addBooking(roomName, date, timeSlot, notesText, username, fname, lname, "Pending");
                         runOnUiThread(() -> {
                             if (success) {
