@@ -28,6 +28,7 @@ public class man_06_users extends BaseActivity {
 
     private EditText etUsername, etPassword, etFirstName, etLastName, etContact, etEmail;
     private RadioGroup rgUserType;
+    private RequestQueue requestQueue;
     private final String STUDENT_ID = "10930969";
 
     @Override
@@ -35,6 +36,8 @@ public class man_06_users extends BaseActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.man_06_users);
+
+        requestQueue = Volley.newRequestQueue(this);
 
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
@@ -85,7 +88,6 @@ public class man_06_users extends BaseActivity {
 
     private void showUserList() {
         String url = "http://10.240.72.28/comp2000/coursework/read_all_users/" + STUDENT_ID;
-        RequestQueue queue = Volley.newRequestQueue(this);
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
@@ -133,7 +135,7 @@ public class man_06_users extends BaseActivity {
                 },
                 error -> Toast.makeText(this, "Error fetching user list", Toast.LENGTH_SHORT).show()
         );
-        queue.add(request);
+        requestQueue.add(request);
     }
 
     private void lookupUser() {
@@ -143,7 +145,6 @@ public class man_06_users extends BaseActivity {
             return;
         }
         String url = "http://10.240.72.28/comp2000/coursework/read_user/" + STUDENT_ID + "/" + username;
-        RequestQueue queue = Volley.newRequestQueue(this);
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
@@ -169,7 +170,7 @@ public class man_06_users extends BaseActivity {
                 },
                 error -> Toast.makeText(this, "User not found or network error", Toast.LENGTH_SHORT).show()
         );
-        queue.add(request);
+        requestQueue.add(request);
     }
 
     private void createUser() {
@@ -194,7 +195,6 @@ public class man_06_users extends BaseActivity {
         }
 
         String url = "http://10.240.72.28/comp2000/coursework/create_user/" + STUDENT_ID;
-        RequestQueue queue = Volley.newRequestQueue(this);
 
         JSONObject jsonBody = new JSONObject();
         try { //create json to send to api
@@ -216,7 +216,7 @@ public class man_06_users extends BaseActivity {
                     Toast.makeText(this, "Error creating user", Toast.LENGTH_SHORT).show();
                 }
         );
-        queue.add(request);
+        requestQueue.add(request);
     }
 
     private void updateUser() {
@@ -241,7 +241,6 @@ public class man_06_users extends BaseActivity {
         }
 
         String url = "http://10.240.72.28/comp2000/coursework/update_user/" + STUDENT_ID + "/" + username;
-        RequestQueue queue = Volley.newRequestQueue(this);
 
         JSONObject jsonBody = new JSONObject();
         try { //create json to send to api
@@ -263,7 +262,7 @@ public class man_06_users extends BaseActivity {
                     Toast.makeText(this, "Error updating user", Toast.LENGTH_SHORT).show();
                 }
         );
-        queue.add(request);
+        requestQueue.add(request);
     }
 
     private void deleteUser() {
@@ -276,7 +275,6 @@ public class man_06_users extends BaseActivity {
         }
 
         String url = "http://10.240.72.28/comp2000/coursework/read_user/" + STUDENT_ID + "/" + username;
-        RequestQueue queue = Volley.newRequestQueue(this);
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
@@ -297,7 +295,7 @@ public class man_06_users extends BaseActivity {
                                 },
                                 delError -> Toast.makeText(this, "Error deleting user", Toast.LENGTH_SHORT).show()
                         );
-                        queue.add(deleteRequest);
+                        requestQueue.add(deleteRequest);
 
                     } catch (JSONException e) {
                         e.printStackTrace();
@@ -306,7 +304,7 @@ public class man_06_users extends BaseActivity {
                 },
                 error -> Toast.makeText(this, "Error deleting user", Toast.LENGTH_SHORT).show()
         );
-        queue.add(request);
+        requestQueue.add(request);
     }
 
     private void clearFields() {
