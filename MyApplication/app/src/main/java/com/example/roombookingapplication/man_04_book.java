@@ -169,5 +169,8 @@ public class man_04_book extends BaseActivity {
         if (executorService != null) {
             executorService.shutdown();
         }
+        if (requestQueue != null) {
+            requestQueue.stop();
+        }
     }
 }

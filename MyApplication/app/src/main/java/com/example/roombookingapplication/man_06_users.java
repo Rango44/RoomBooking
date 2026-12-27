@@ -317,4 +317,12 @@ public class man_06_users extends BaseActivity {
         rgUserType.clearCheck();
         Toast.makeText(this, "Fields cleared", Toast.LENGTH_SHORT).show();
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (requestQueue != null) {
+            requestQueue.stop();
+        }
+    }
 }
