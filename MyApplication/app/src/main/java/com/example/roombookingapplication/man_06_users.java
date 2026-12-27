@@ -240,6 +240,12 @@ public class man_06_users extends BaseActivity {
             return;
         }
 
+        String loggedInUsername = getSharedPreferences("UserSession", MODE_PRIVATE).getString("username", "");
+        if (username.equalsIgnoreCase(loggedInUsername) && "Employee".equalsIgnoreCase(usertype)) {
+            Toast.makeText(this, "Managers cannot change their own role to Employee", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String url = "http://10.240.72.28/comp2000/coursework/update_user/" + STUDENT_ID + "/" + username;
 
         JSONObject jsonBody = new JSONObject();
