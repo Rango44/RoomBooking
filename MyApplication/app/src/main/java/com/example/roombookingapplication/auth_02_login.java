@@ -27,13 +27,15 @@ import java.util.concurrent.Executors;
 public class auth_02_login extends BaseActivity {
     private EditText etUsername, etPassword;
     private String Role;
-
+    private RequestQueue requestQueue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.auth_02_login);
+
+        requestQueue = Volley.newRequestQueue(this);
 
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
@@ -63,6 +65,7 @@ public class auth_02_login extends BaseActivity {
         });
 
 
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             Insets imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime());
@@ -73,7 +76,6 @@ public class auth_02_login extends BaseActivity {
     }
     private void authenticateUser(String username, String password) {
         String apiUrl = "http://10.240.72.28/comp2000/coursework/read_user/10930969/" + username;
-        RequestQueue queue = Volley.newRequestQueue(this);
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, apiUrl, null, response -> {
 
@@ -120,6 +122,13 @@ public class auth_02_login extends BaseActivity {
                 }
 
                 );
-        queue.add(request);
+        requestQueue.add(request);
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (requestQueue != null) {
+            requestQueue.stop();
+        }
     }
 }

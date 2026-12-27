@@ -29,12 +29,15 @@ import java.util.concurrent.Executors;
 public class man_04_book extends BaseActivity {
 
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+    private RequestQueue requestQueue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.man_04_book);
+
+        requestQueue = Volley.newRequestQueue(this);
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> {
@@ -100,7 +103,6 @@ public class man_04_book extends BaseActivity {
             }
 
             String apiUrl = "http://10.240.72.28/comp2000/coursework/read_user/10930969/" + inputUsername;
-            RequestQueue queue = Volley.newRequestQueue(this);
 
             JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, apiUrl, null, response -> {
                 try {
@@ -117,7 +119,7 @@ public class man_04_book extends BaseActivity {
                 error.printStackTrace();
                 Toast.makeText(this, "User '" + inputUsername + "' does not exist", Toast.LENGTH_LONG).show();
             });
-            queue.add(request);
+            requestQueue.add(request);
         });
 
 
