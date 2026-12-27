@@ -280,7 +280,7 @@ public class man_06_users extends BaseActivity {
                 response -> {
                     try {
                         JSONObject user = response.getJSONObject("user");
-                        String usertype = user.optString("usertype", "Employee");
+                        String usertype = user.getString("usertype");
 
                         if ("Manager".equalsIgnoreCase(usertype)) {
                             Toast.makeText(this, "Managers cannot delete other managers", Toast.LENGTH_SHORT).show();

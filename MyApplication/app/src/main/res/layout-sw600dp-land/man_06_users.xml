@@ -192,6 +192,7 @@
                 android:textAlignment="center"
                 android:textSize="22sp"
                 android:textColor="#FFFFFF"
+                android:inputType="phone"
                 android:textColorHint="#AAAAAA" />
 
             <RadioGroup
