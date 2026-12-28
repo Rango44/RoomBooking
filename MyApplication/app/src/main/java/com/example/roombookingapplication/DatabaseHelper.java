@@ -61,14 +61,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
-        cv.put(COL_ROOM, room);
-        cv.put(COL_DATE, date);
-        cv.put(COL_TIME, time);
+        cv.put(COL_ROOM, room != null ? room : "Unknown Room");
+        cv.put(COL_DATE, date != null ? date : "Unknown Date");
+        cv.put(COL_TIME, time != null ? time : "Unknown Time");
         cv.put(COL_STATUS, status != null ? status : "Pending");
-        cv.put(COL_NOTES, notes);
-        cv.put(COL_USER, username);
-        cv.put(COL_FNAME, fname);
-        cv.put(COL_LNAME, lname);
+        cv.put(COL_NOTES, notes != null ? notes : "");
+        cv.put(COL_USER, username != null ? username : "Unknown");
+        cv.put(COL_FNAME, fname != null ? username : "Unknown");
+        cv.put(COL_LNAME, lname != null ? username : "Unknown");
 
 
         long result = db.insert(TABLE_BOOKINGS, null, cv);
@@ -79,7 +79,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    public boolean cancelBookingBySlot(String room, String date, String time) { //
+    public boolean cancelBookingBySlot(String room, String date, String time) { // for managers cancelling bookings from a timeslot (room page)
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COL_STATUS, "Cancelled");
