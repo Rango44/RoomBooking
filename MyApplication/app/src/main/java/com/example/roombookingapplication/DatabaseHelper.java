@@ -67,8 +67,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COL_STATUS, status != null ? status : "Pending");
         cv.put(COL_NOTES, notes != null ? notes : "");
         cv.put(COL_USER, username != null ? username : "Unknown");
-        cv.put(COL_FNAME, fname != null ? username : "Unknown");
-        cv.put(COL_LNAME, lname != null ? username : "Unknown");
+        cv.put(COL_FNAME, fname != null ? fname : "Unknown");
+        cv.put(COL_LNAME, lname != null ? lname : "Unknown");
 
 
         long result = db.insert(TABLE_BOOKINGS, null, cv);

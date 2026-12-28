@@ -110,8 +110,7 @@ public class man_03_room extends BaseActivity {
             }
             String date = btnDateInput.getText().toString();
             executorService.execute(() -> {
-                try {
-                    DatabaseHelper dbHelper = new DatabaseHelper(this);
+                try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
                     boolean success = dbHelper.cancelBookingBySlot(roomName, date, chosenSlot.time);
                     runOnUiThread(() -> {
                         if (success) {
@@ -160,8 +159,7 @@ public class man_03_room extends BaseActivity {
             String date = btnDateInput.getText().toString(); // get selected date
 
             executorService.execute(() -> {// database read on background thread
-            try {
-                DatabaseHelper dbHelper = new DatabaseHelper(this);
+            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
 
                 //populate time slots
                 ArrayList<TimeSlot> threadTimeSlots = new ArrayList<>();

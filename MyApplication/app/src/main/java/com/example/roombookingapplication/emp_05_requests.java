@@ -81,8 +81,7 @@ public class emp_05_requests extends BaseActivity {
 
     private void loadRequests() {
         executorService.execute(() -> {
-            try {
-                DatabaseHelper dbHelper = new DatabaseHelper(this);
+            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
                 List<RequestSlot> threadRequestList = dbHelper.getUserBookings(username); // create new list from db
 
                 runOnUiThread(() -> {
@@ -99,8 +98,7 @@ public class emp_05_requests extends BaseActivity {
 
         private void cancelRequest(int requestId) {
         executorService.execute(() -> {
-            try {
-                DatabaseHelper dbHelper = new DatabaseHelper(this);
+            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
                 boolean success = dbHelper.updateBookingStatus(requestId, "Cancel pending"); // update status to cancel pending
 
                 runOnUiThread(() -> {

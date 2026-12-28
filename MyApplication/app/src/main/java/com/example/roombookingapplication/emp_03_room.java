@@ -125,9 +125,7 @@ public class emp_03_room extends BaseActivity {
             String date = btnDateInput.getText().toString(); // get selected date
 
             executorService.execute(() -> {// database read on background thread
-            try {
-                DatabaseHelper dbHelper = new DatabaseHelper(this);
-
+            try (DatabaseHelper dbHelper = new DatabaseHelper(this)) {
                 //populate time slots
                 ArrayList<TimeSlot> threadTimeSlots = new ArrayList<>();
                 threadTimeSlots.add(new TimeSlot("8:00 - 9:00", dbHelper.isRoomBooked(roomName, date, "8:00 - 9:00", username)));
