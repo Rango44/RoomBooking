@@ -18,6 +18,9 @@ public class auth_01_select extends BaseActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.auth_01_select);
 
+
+        getSharedPreferences("UserSession", MODE_PRIVATE).edit().clear().apply();
+
         Button btnEmployee = findViewById(R.id.btnEmployee);
         Button btnManager = findViewById(R.id.btnManager);
 
