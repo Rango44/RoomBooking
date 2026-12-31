@@ -42,8 +42,6 @@ public class emp_02_search extends BaseActivity {
         role = getSharedPreferences("UserSession", MODE_PRIVATE).getString("role", "");
         boolean manager = "Manager".equalsIgnoreCase(role);
 
-        TextView textView = findViewById(R.id.textView);
-        textView.setText(roomName + " " + roomType);
 
         Button btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> finish());
@@ -58,6 +56,8 @@ public class emp_02_search extends BaseActivity {
 
         if (manager) {
             btnAccount.setIconResource(R.drawable.baseline_manage_accounts_24);
+            TextView textView = findViewById(R.id.textView);
+            textView.setText(roomName + " " + roomType);
         } else {
             btnAccount.setIconResource(R.drawable.baseline_person_24);
         }
