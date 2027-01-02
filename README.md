@@ -10,7 +10,7 @@ Employee
 
 View available rooms & slots: Browse meeting and seminar rooms for a chosen date. Slots already held by colleagues are masked as Booked (no colleague details exposed) and disabled from selection.
 
-Request a booking: Select an available hourly slot, add optional notes, and submit a request. Availability is re-checked in SQLite on a background thread before inserting to prevent double bookings.
+Request a booking: Select an available hourly slot, add notes, and submit a request. Availability is re-checked in SQLite on a background thread before inserting to prevent double bookings.
 
 View my bookings: Inspect personal booking requests with text labels paired with colour-coded statuses (Pending, Approved, Cancel pending, Cancelled, Rejected).
 
